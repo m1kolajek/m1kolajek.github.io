@@ -1,700 +1,407 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ThermoCore" />
-  <meta name="theme-color" content="#1A1C1E" />
-  <title>ThermoCore OS — 3300 kcal</title>
+  <meta name="theme-color" content="#000000" />
+  <title>ThermoCore OS — Cupertino Edition</title>
+
+  <!-- Inline SVG App Icon for iOS Home Screen -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%2300A84B' stroke-width='12'/%3E%3Ccircle cx='90' cy='90' r='22' fill='%2300A84B'/%3E%3C/svg%3E" />
+
+  <!-- Inline Data-URI PWA Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ThermoCore%20OS%22%2C%22short_name%22%3A%22ThermoCore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%2300A84B%22%7D" />
+
   <style>
+    /* ============================================================
+       DESIGN TOKENS: APPLE / CUPERTINO MINIMAL + OLED DARK MODE
+       ============================================================ */
     :root {
-      --bg: #F4F5F4;
+      --bg: #F2F2F7;
       --surface: #FFFFFF;
-      --surface-alt: #FAFAFA;
-      --ink: #1A1C1E;
-      --muted: #5A6066;
-      --line: #D8DCE0;
-      --line-soft: #E8ECEF;
-      --green: #009A44;
-      --green-dark: #007A36;
-      --green-soft: #EAF6EF;
-      --header-bg: #1A1C1E;
-      --header-ink: #FFFFFF;
-      --danger: #C81E1E;
-      --danger-soft: #FDF2F2;
+      --surface-2: #F7F7FA;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --ink: #111113;
+      --muted: #6C6C70;
+      --subtle: #AEAEB2;
+      --line: rgba(60, 60, 67, 0.12);
+      --green: #00A84B;
+      --green-soft: rgba(0, 168, 75, 0.13);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --danger: #FF3B30;
+      --danger-soft: rgba(255, 59, 48, 0.12);
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-lg: 22px;
+      --r-md: 18px;
+      --r-sm: 14px;
     }
 
     [data-theme="dark"] {
       --bg: #000000;
-      --surface: #0E1012;
-      --surface-alt: #15181C;
-      --ink: #F1F3F5;
-      --muted: #98A0A8;
-      --line: #282C32;
-      --line-soft: #1C2025;
-      --green: #00B852;
-      --green-dark: #009A44;
-      --green-soft: #072213;
-      --header-bg: #090A0B;
-      --header-ink: #F1F3F5;
-      --danger: #EF4444;
-      --danger-soft: #260E10;
+      --surface: #1C1C1E;
+      --surface-2: #2C2C2E;
+      --glass: rgba(28, 28, 30, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --ink: #FFFFFF;
+      --muted: #8E8E93;
+      --subtle: #48484A;
+      --line: rgba(255, 255, 255, 0.10);
+      --green: #00A84B;
+      --green-soft: rgba(0, 168, 75, 0.18);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --danger: #FF453A;
+      --danger-soft: rgba(255, 69, 58, 0.18);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.50);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.4;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.42;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.35s var(--spring), color 0.35s var(--spring);
     }
 
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    .tabnum { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .tabnum {
-      font-variant-numeric: tabular-nums;
-    }
+    .anim-in { animation: fadeSlideUp 0.4s var(--spring) both; }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* Layout */
+    /* Sticky Glass Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--header-bg);
-      color: var(--header-ink);
-      border-bottom: 2px solid var(--green);
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
       padding-top: env(safe-area-inset-top);
     }
-
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 14px;
-      height: 52px;
+      padding: 0 16px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 10px;
-      height: 10px;
+    .brand { display: flex; align-items: center; gap: 9px; flex: none; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
       background: var(--green);
-      flex: none;
+      box-shadow: 0 0 0 4px var(--green-soft);
     }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .mini-macro {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 5px 10px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 58vw;
     }
-
-    .brand-sub {
-      font-size: 10px;
-      color: #98A0A8;
-      border: 1px solid #3A3F45;
-      padding: 2px 5px;
-      text-transform: uppercase;
-      display: none;
+    .header-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex: none;
+      transition: transform 0.16s var(--spring), background 0.2s;
     }
+    .header-btn:active { transform: scale(0.92); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .btn-header {
-      height: 30px;
-      padding: 0 8px;
-      background: transparent;
-      border: 1px solid #3A3F45;
-      color: #E4E7EB;
-      font-size: 10px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-header:hover {
-      border-color: #FFFFFF;
-    }
-
+    /* Layout */
     .main-container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 12px calc(76px + env(safe-area-inset-bottom));
+      padding: 16px 14px calc(94px + env(safe-area-inset-bottom));
     }
-
     @media (min-width: 768px) {
-      .brand-sub { display: inline-block; }
-      .main-container { padding: 20px 20px calc(84px + env(safe-area-inset-bottom)); }
+      .main-container { padding: 24px 24px calc(104px + env(safe-area-inset-bottom)); }
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
+    /* Bottom Glass Tab Bar */
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--glass-border);
       padding-bottom: env(safe-area-inset-bottom);
     }
-
-    .bottom-nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    .tab-bar-inner {
+      max-width: 680px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      height: 62px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 10px; font-weight: 600; cursor: pointer; position: relative;
+      transition: color 0.2s, transform 0.16s var(--spring);
+    }
+    .tab-btn:active { transform: scale(0.93); }
+    .tab-btn.active { color: var(--green); }
+    .tab-badge {
+      position: absolute; top: 6px; right: calc(50% - 20px);
+      min-width: 16px; height: 16px; border-radius: 8px;
+      background: var(--green); color: #FFFFFF;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
 
-    .nav-btn {
-      height: 56px;
-      border: none;
-      border-top: 2px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      position: relative;
-      padding: 0 4px;
-    }
-
-    .nav-btn.active {
-      color: var(--green);
-      border-top-color: var(--green);
-      font-weight: 700;
-    }
-
-    .nav-dot {
-      position: absolute;
-      top: 7px;
-      right: 22%;
-      min-width: 14px;
-      height: 14px;
-      padding: 0 3px;
-      background: var(--green);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Surfaces & Grids */
-    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
-    .stack-md { display: flex; flex-direction: column; gap: 14px; }
-    .stack-lg { display: flex; flex-direction: column; gap: 20px; }
-
+    /* Cards & Grids */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 14px;
+      border-radius: var(--r-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s var(--spring), border-color 0.22s var(--spring), background 0.3s;
     }
+    .card.locked { border-color: var(--green); }
+    .stack-xs { display: flex; flex-direction: column; gap: 6px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .card.locked {
-      border-color: var(--green);
-    }
+    .grid-macro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 820px) { .grid-macro { grid-template-columns: repeat(4, 1fr); } }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--line-soft);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
 
-    .row-between {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .row-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .grid-macro {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 900px) {
-      .grid-macro { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 768px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .grid-2-fixed {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 700px) {
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .grid-filters {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    @media (min-width: 640px) {
-      .grid-filters { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .grid-filters { grid-template-columns: 2fr 1fr 1fr 1fr; }
-    }
+    .grid-filters { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .grid-filters { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid-filters { grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr; } }
 
     /* Typography */
-    .eyebrow {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .h1 {
-      margin: 2px 0 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .h3 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); }
+    .h1 { margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+    .h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
+    .h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.28; }
     .muted { color: var(--muted); }
     .text-green { color: var(--green); }
+    .text-sm { font-size: 13px; }
     .text-xs { font-size: 12px; }
-    .text-11 { font-size: 11px; }
-    .text-10 { font-size: 10px; }
+    .meta-line { font-size: 12px; font-weight: 600; color: var(--muted); }
 
-    /* Buttons & Inputs */
+    /* Buttons */
     .btn {
-      height: 36px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .btn:hover { border-color: var(--ink); }
-    .btn-sm { height: 30px; padding: 0 9px; font-size: 10px; }
-    .btn-icon { height: 30px; width: 30px; padding: 0; }
-    .btn-primary {
-      background: var(--green);
-      border-color: var(--green);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
-    .btn-dark {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--surface);
-    }
-    .btn-active {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .input, .select, .textarea {
-      width: 100%;
-      height: 38px;
-      padding: 0 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .textarea {
-      height: auto;
-      padding: 8px 10px;
-      resize: vertical;
-    }
-
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--ink);
-    }
-
-    .label {
-      display: block;
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-      letter-spacing: 0.04em;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 2px;
-      background: var(--line);
-      outline: none;
-      flex: 1;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      cursor: pointer;
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      border-radius: 0;
-      cursor: pointer;
-    }
-
-    /* Tags & Bars */
-    .tag {
-      font-size: 10px;
-      text-transform: uppercase;
-      border: 1px solid var(--line);
-      padding: 2px 5px;
-      color: var(--muted);
+      height: 40px; padding: 0 14px; border-radius: var(--r-sm);
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.16s var(--spring), background 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { height: 34px; padding: 0 11px; font-size: 12px; border-radius: 10px; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 10px; }
+    .btn-primary { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+    .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+    .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 
-    .bar-track {
-      width: 100%;
-      height: 4px;
-      background: var(--line-soft);
-      margin-top: 6px;
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%; height: 42px; padding: 0 12px;
+      border-radius: var(--r-sm); border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--ink);
+      font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .bar-fill {
-      height: 100%;
-      transition: width 0.2s ease;
-    }
+    .textarea { height: auto; padding: 10px 12px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--green); background: var(--surface); }
+    .label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
 
-    /* Lists */
-    .divide > * + * {
-      border-top: 1px solid var(--line-soft);
-    }
-
-    .shop-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      cursor: pointer;
-    }
-    .shop-item:hover { background: var(--surface-alt); }
-    .checkbox {
-      width: 18px;
-      height: 18px;
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-      background: var(--surface);
-    }
-    .checkbox.checked {
-      background: var(--green);
-      border-color: var(--green);
-      color: #FFFFFF;
-    }
-    .strike {
-      text-decoration: line-through;
-      color: var(--muted);
+    /* Slider */
+    input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: var(--line); outline: none; flex: 1; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); cursor: pointer;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    /* Progress Bar */
+    .bar-track { width: 100%; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; border-radius: 3px; transition: width 0.45s var(--spring); }
 
-    .modal-panel {
-      width: 100%;
-      height: 100%;
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    /* Shopping List */
+    .divide > * + * { border-top: 1px solid var(--line); }
+    .zone-title { padding: 10px 16px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); background: var(--surface-2); }
+    .shop-row { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; transition: background 0.18s; }
+    .shop-row:active { background: var(--surface-2); }
+    .check-circle {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--subtle);
+      display: flex; align-items: center; justify-content: center; flex: none;
+      transition: all 0.22s var(--spring);
     }
+    .check-circle.checked { background: var(--green); border-color: var(--green); color: #FFFFFF; transform: scale(1.06); }
+    .strike { text-decoration: line-through; color: var(--muted); }
 
-    .modal-panel-sm {
-      width: calc(100% - 24px);
-      max-width: 480px;
-      max-height: 90vh;
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      padding: 16px;
-      overflow-y: auto;
+    /* Modals & Sheets */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: flex-end; justify-content: center;
     }
+    @media (min-width: 680px) { .backdrop { align-items: center; padding: 20px; } }
+    .sheet {
+      width: 100%; max-height: 92vh; background: var(--surface);
+      border-radius: 26px 26px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      animation: sheetUp 0.34s var(--spring) both;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+    }
+    .sheet-full { height: 100%; max-height: 100%; border-radius: 0; }
+    @media (min-width: 680px) {
+      .sheet { max-width: 540px; border-radius: 24px; animation: popIn 0.28s var(--spring) both; }
+      .sheet-full { max-width: 680px; height: auto; max-height: 90vh; border-radius: 24px; }
+    }
+    .sheet-head {
+      padding: 14px 18px; padding-top: calc(14px + env(safe-area-inset-top));
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--glass); backdrop-filter: blur(20px);
+    }
+    .sheet-body { flex: 1; overflow-y: auto; padding: 18px; }
+    .sheet-foot { padding: 14px 18px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 
-    @media (min-width: 640px) {
-      .modal-backdrop { padding: 16px; }
-      .modal-panel {
-        height: auto;
-        max-height: 92vh;
-        max-width: 780px;
-      }
+    /* Guided Cook Mode */
+    .cook-readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .dial-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 6px; text-align: center; }
+    .dial-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .step-hero {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: var(--r-lg); padding: 20px 18px;
+      font-size: 18px; font-weight: 600; line-height: 1.45; letter-spacing: -0.015em;
     }
-
-    .modal-head {
-      padding: 12px 14px;
-      padding-top: calc(12px + env(safe-area-inset-top));
-      background: var(--header-bg);
-      color: var(--header-ink);
-      border-bottom: 2px solid var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-    }
-
-    .modal-foot {
-      padding: 10px 14px;
-      padding-bottom: calc(10px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .macro-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-    .macro-strip > div { padding: 8px 4px; }
-    .macro-strip > div + div { border-left: 1px solid var(--line); }
-
-    .step-card {
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      padding: 10px 12px;
-    }
-
-    .error-box {
-      border: 2px solid var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 16px;
-      margin: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-    }
+    .lane-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 540px) { .lane-row { grid-template-columns: repeat(2, 1fr); } }
+    .lane-card { background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; border-left: 3px solid var(--green); }
 
     .toast {
-      position: fixed;
-      bottom: calc(68px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      background: var(--header-bg);
-      color: #FFFFFF;
-      border: 1px solid var(--green);
-      padding: 9px 14px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
+      position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%); z-index: 80;
+      background: var(--ink); color: var(--surface);
+      padding: 10px 16px; border-radius: 18px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.22s var(--spring) both; white-space: nowrap;
     }
-
+    .diag-error { margin: 20px; padding: 20px; border-radius: var(--r-lg); background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
     svg { display: block; flex: none; }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- STICKY GLASS HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark"></span>
-        <span class="brand-name">THERMOCORE OS</span>
-        <span class="brand-sub mono">SWISS SPEC</span>
+        <span class="brand-dot"></span>
+        <span class="brand-title">ThermoCore</span>
       </div>
-      <div class="header-actions mono">
-        <span id="header-target" class="tabnum">3300 kcal</span>
-        <button id="theme-btn" class="btn-header" type="button" onclick="toggleTheme()"></button>
-      </div>
+      <div id="sticky-macro" class="mini-macro tabnum">3300 kcal</div>
+      <button id="theme-btn" class="header-btn" type="button" aria-label="Zmień motyw" onclick="toggleTheme()"></button>
     </div>
   </header>
 
-  <!-- MAIN -->
+  <!-- MAIN VIEW -->
   <main id="app-main" class="main-container"></main>
 
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav mono" aria-label="Nawigacja">
-    <div class="bottom-nav-inner" id="bottom-nav"></div>
+  <!-- iOS GLASS TAB BAR -->
+  <nav class="tab-bar" aria-label="Nawigacja">
+    <div class="tab-bar-inner" id="tab-bar"></div>
   </nav>
 
-  <!-- COOK MODAL -->
-  <div id="cook-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel" id="cook-modal-panel"></div>
+  <!-- GUIDED COOK SHEET -->
+  <div id="cook-modal" class="backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet sheet-full" id="cook-sheet"></div>
   </div>
 
-  <!-- QUICK ENTRY MODAL -->
-  <div id="quick-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel-sm">
-      <div class="card-head">
-        <h3 class="h3 mono" style="text-transform:uppercase;">Dodaj szybką przekąskę</h3>
-        <button class="btn btn-icon" type="button" onclick="closeQuickModal()">✕</button>
+  <!-- MACRO TOP-UP SHEET -->
+  <div id="topup-modal" class="backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet" id="topup-sheet"></div>
+  </div>
+
+  <!-- QUICK ENTRY SHEET -->
+  <div id="quick-modal" class="backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="h2">Szybki wpis ręczny</h3>
+        <button class="header-btn" type="button" onclick="closeQuickModal()">✕</button>
       </div>
-      <form id="quick-form" class="stack-sm">
+      <form id="quick-form" class="sheet-body stack-sm">
         <div>
-          <label class="label mono" for="q-name">Nazwa</label>
-          <input class="input" id="q-name" type="text" required placeholder="np. Banan + szejk białkowy" />
+          <label class="label" for="q-name">Co zjadłeś?</label>
+          <input class="input" id="q-name" type="text" required placeholder="np. McDonald's / kebab / banan" />
         </div>
-        <div class="grid-2-fixed">
-          <div>
-            <label class="label mono" for="q-kcal">Kcal</label>
-            <input class="input tabnum" id="q-kcal" type="number" min="0" required value="250" />
-          </div>
-          <div>
-            <label class="label mono" for="q-p">Białko (g)</label>
-            <input class="input tabnum" id="q-p" type="number" min="0" required value="25" />
-          </div>
-          <div>
-            <label class="label mono" for="q-c">Węgle (g)</label>
-            <input class="input tabnum" id="q-c" type="number" min="0" required value="28" />
-          </div>
-          <div>
-            <label class="label mono" for="q-f">Tłuszcze (g)</label>
-            <input class="input tabnum" id="q-f" type="number" min="0" required value="4" />
-          </div>
+        <div class="grid-macro">
+          <div><label class="label" for="q-kcal">Kcal</label><input class="input tabnum" id="q-kcal" type="number" min="0" required value="500" /></div>
+          <div><label class="label" for="q-p">Białko (g)</label><input class="input tabnum" id="q-p" type="number" min="0" required value="28" /></div>
+          <div><label class="label" for="q-c">Węgle (g)</label><input class="input tabnum" id="q-c" type="number" min="0" required value="48" /></div>
+          <div><label class="label" for="q-f">Tłuszcze (g)</label><input class="input tabnum" id="q-f" type="number" min="0" required value="20" /></div>
         </div>
-        <div class="row-wrap" style="padding-top:6px;">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Dodaj do dnia</button>
-          <button class="btn" type="button" onclick="closeQuickModal()">Anuluj</button>
-        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:6px;">Dodaj i przelicz resztę</button>
       </form>
     </div>
   </div>
 
-  <!-- ADD RECIPE MODAL -->
-  <div id="add-recipe-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel-sm">
-      <div class="card-head">
-        <h3 class="h3 mono" style="text-transform:uppercase;">Dodaj własny przepis</h3>
-        <button class="btn btn-icon" type="button" onclick="closeAddRecipeModal()">✕</button>
+  <!-- ADD CUSTOM RECIPE SHEET -->
+  <div id="add-recipe-modal" class="backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="h2">Nowy przepis</h3>
+        <button class="header-btn" type="button" onclick="closeAddRecipeModal()">✕</button>
       </div>
-      <form id="add-recipe-form" class="stack-sm">
+      <form id="add-recipe-form" class="sheet-body stack-sm">
         <div>
-          <label class="label mono" for="r-name">Nazwa przepisu</label>
+          <label class="label" for="r-name">Nazwa przepisu</label>
           <input class="input" id="r-name" type="text" required placeholder="np. Kurczak z makaronem i sosem" />
         </div>
-        <div class="grid-2-fixed">
+        <div class="grid-2">
           <div>
-            <label class="label mono" for="r-cat">Kategoria</label>
+            <label class="label" for="r-cat">Kategoria</label>
             <select class="select" id="r-cat">
               <option value="sniadanie">Śniadanie</option>
               <option value="obiad" selected>Obiad</option>
@@ -703,565 +410,525 @@
             </select>
           </div>
           <div>
-            <label class="label mono" for="r-min">Czas (min)</label>
+            <label class="label" for="r-min">Czas (min)</label>
             <input class="input tabnum" id="r-min" type="number" min="1" required value="20" />
           </div>
         </div>
         <div>
-          <label class="label mono" for="r-gear">Sprzęt (po przecinku: TM, AF, piekarnik, indukcja, mikrofala)</label>
+          <label class="label" for="r-gear">Sprzęt (po przecinku)</label>
           <input class="input" id="r-gear" type="text" value="TM, AF" />
         </div>
-        <div class="grid-2-fixed">
-          <div>
-            <label class="label mono" for="r-kcal">Kcal</label>
-            <input class="input tabnum" id="r-kcal" type="number" min="0" required value="700" />
-          </div>
-          <div>
-            <label class="label mono" for="r-p">Białko (g)</label>
-            <input class="input tabnum" id="r-p" type="number" min="0" required value="45" />
-          </div>
-          <div>
-            <label class="label mono" for="r-c">Węgle (g)</label>
-            <input class="input tabnum" id="r-c" type="number" min="0" required value="80" />
-          </div>
-          <div>
-            <label class="label mono" for="r-f">Tłuszcze (g)</label>
-            <input class="input tabnum" id="r-f" type="number" min="0" required value="20" />
-          </div>
+        <div class="grid-macro">
+          <div><label class="label" for="r-kcal">Kcal</label><input class="input tabnum" id="r-kcal" type="number" min="0" required value="750" /></div>
+          <div><label class="label" for="r-p">B (g)</label><input class="input tabnum" id="r-p" type="number" min="0" required value="50" /></div>
+          <div><label class="label" for="r-c">W (g)</label><input class="input tabnum" id="r-c" type="number" min="0" required value="85" /></div>
+          <div><label class="label" for="r-f">T (g)</label><input class="input tabnum" id="r-f" type="number" min="0" required value="20" /></div>
         </div>
         <div>
-          <label class="label mono" for="r-ings">Składniki (1 linia = Nazwa | ilość | jednostka)</label>
+          <label class="label" for="r-ings">Składniki (Nazwa | ilość | jedn.)</label>
           <textarea class="textarea" id="r-ings" rows="3" placeholder="Pierś z kurczaka | 250 | g&#10;Ryż basmati | 100 | g"></textarea>
         </div>
         <div>
-          <label class="label mono" for="r-steps">Kroki (1 linia = 1 krok)</label>
-          <textarea class="textarea" id="r-steps" rows="3" placeholder="TM: 15 min / 100°C / obr. 1 (revers) — gotuj mięso w sosie."></textarea>
+          <label class="label" for="r-steps">Kroki (1 linia = 1 krok)</label>
+          <textarea class="textarea" id="r-steps" rows="3" placeholder="TM: 15 min / 100°C / obr. 1 (revers) — gotuj mięso z sosem."></textarea>
         </div>
-        <div class="row-wrap" style="padding-top:6px;">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Zapisz w bazie</button>
-          <button class="btn" type="button" onclick="closeAddRecipeModal()">Anuluj</button>
-        </div>
+        <button class="btn btn-primary" type="submit">Zapisz w bazie</button>
       </form>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="toast mono hidden"></div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     (function () {
       'use strict';
 
       // ============================================================
-      // 1. INLINE SVG ICONS (ZERO EXTERNAL DEPENDENCIES)
+      // 1. INLINE SVG ICONS
       // ============================================================
       function icon(name, size) {
-        size = size || 16;
-        var paths = {
-          day: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
-          base: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-          shop: '<path d="M5 11l4-7"/><path d="M19 11l-4-7"/><path d="M2 11h20"/><path d="M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/>',
-          hist: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
-          prof: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
-          lock: '<rect x="3" y="11" width="18" height="11"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-          unlock: '<rect x="3" y="11" width="18" height="11"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
-          swap: '<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
-          heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+        size = size || 20;
+        var p = {
+          day: '<rect x="3" y="4" width="18" height="18" rx="4"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+          base: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+          shop: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+          prof: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>',
+          fav: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+          lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+          unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>',
+          swap: '<path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>',
           plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
           check: '<polyline points="20 6 9 17 4 12"/>',
-          sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
-          moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+          bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+          sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>',
+          moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+          cook: '<path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h20M4 18v-2a8 8 0 0 1 16 0v2"/>',
+          copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+          timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>'
         };
-        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">' + (paths[name] || '') + '</svg>';
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (p[name] || '') + '</svg>';
       }
 
       function esc(str) {
         return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Helper to keep 100-recipe dataset ultra-clean and fast
+      function ing(item, amount, unit, zone) {
+        return { item: item, amount: amount, unit: unit, zone: zone || classifyZone(item) };
+      }
+      function mkR(id, name, cat, min, gear, tmTemp, tmSpeed, macros, ingredients, lanes, steps) {
+        return {
+          id: id, name: name, cat: cat, min: min, timeTag: min <= 20 ? 'A' : 'B',
+          gear: gear, tmTemp: tmTemp, tmSpeed: tmSpeed,
+          macros: { kcal: macros[0], p: macros[1], c: macros[2], f: macros[3] },
+          ingredients: ingredients.map(function (x) { return ing(x[0], x[1], x[2], x[3]); }),
+          lanes: lanes.map(function (l) { return { gear: l[0], task: l[1] }; }),
+          steps: steps
+        };
+      }
+
+      function classifyZone(name) {
+        var n = String(name).toLowerCase();
+        if (/(kurczak|indyk|wołowin|schab|łopatka|karkówk|boczek|szynk|kiełbas|parówk|wieprzowin|salami|kabanos)/.test(n)) return 'Mięso';
+        if (/(jajk|mleko|twaróg|skyr|ser|mozzarella|cheddar|gouda|parmezan|feta|ricotta|śmietan|jogurt|kefir|masło(?! orzech))/.test(n)) return 'Nabiał & Jaja';
+        if (/(ryż|makaron|spaghetti|penne|rigatoni|tagliatelle|fusilli|chleb|bułk|kajzerk|bagietk|tortill|płatki|kasz|mąk|skrobi|kluski|kopytk|pierogi|odżywk|kakao|budyń|dżem|miód|cukier|masło orzech|sezam|panko|tarta|krakers|granola|biszkopt|nutell|płatki kukurydziane)/.test(n)) return 'Suche & Pieczywo';
+        return 'Warzywa & Przyprawy';
       }
 
       // ============================================================
-      // 2. BAZA 20 SZCZEGÓŁOWYCH PRZEPISÓW (ZERO GRZYBÓW, ZERO RYB)
+      // 2. BAZA 100 UNIKALNYCH PRZEPISÓW (25 ŚN / 30 OB / 25 KO / 20 DE)
+      //    ŚCIŚLE ZERO GRZYBÓW I ZERO RYB
       // ============================================================
       var BASE_RECIPES = [
-        // --- ŚNIADANIA (5) ---
-        {
-          id: 's01',
-          name: 'Jajecznica na maśle z boczkiem i grzankami',
-          cat: 'sniadanie',
-          timeTag: 'A',
-          min: 12,
-          gear: ['TM', 'AF'],
-          macros: { kcal: 780, p: 42, c: 58, f: 41 },
-          ingredients: [
-            { item: 'Jajka rozmiar L', amount: 5, unit: 'szt.' },
-            { item: 'Boczek wędzony w kostkę', amount: 80, unit: 'g' },
-            { item: 'Masło', amount: 15, unit: 'g' },
-            { item: 'Chleb wiejski lub bułka', amount: 90, unit: 'g' },
-            { item: 'Sól i pieprz', amount: 1, unit: 'szczypta' }
-          ],
-          steps: [
-            'AF: Pokrój chleb w kromki i wrzuć do Air Fryera — 190°C / 4–5 min na złote grzanki.',
-            'TM: Do naczynia miksującego włóż boczek i masło. Podsmaż: 3 min / 100°C / obr. 2 (revers).',
-            'TM: Wbij jajka, dodaj sól i pieprz. Ścinaj na kremowo: 3,5–4 min / 95°C / obr. 1,5 (revers).',
-            'Przełóż jajecznicę kopystką na talerz i podaj od razu z ciepłymi grzankami.'
-          ]
-        },
-        {
-          id: 's02',
-          name: 'Owsianka na mleku z twarogiem i masłem orzechowym',
-          cat: 'sniadanie',
-          timeTag: 'A',
-          min: 10,
-          gear: ['TM'],
-          macros: { kcal: 760, p: 52, c: 78, f: 26 },
-          ingredients: [
-            { item: 'Płatki owsiane górskie', amount: 90, unit: 'g' },
-            { item: 'Mleko 2%', amount: 300, unit: 'ml' },
-            { item: 'Twaróg półtłusty', amount: 100, unit: 'g' },
-            { item: 'Masło orzechowe 100%', amount: 20, unit: 'g' },
-            { item: 'Cynamon', amount: 1, unit: 'szczypta' },
-            { item: 'Sól', amount: 1, unit: 'szczypta' }
-          ],
-          steps: [
-            'TM: Wlej 300 ml mleka, wsyp 90 g płatków owsianych i szczyptę soli. Gotuj: 7 min / 90°C / obr. 2 (revers).',
-            'TM: Dodaj 100 g twarogu i cynamon. Wymieszaj na krem: 15 s / obr. 4.',
-            'TM: Podgrzej całość: 1 min / 80°C / obr. 2 (revers).',
-            'Przełóż do miski i na wierzch połóż 20 g masła orzechowego.'
-          ]
-        },
-        {
-          id: 's03',
-          name: 'Omlet na 5 jaj z szynką i żółtym serem',
-          cat: 'sniadanie',
-          timeTag: 'A',
-          min: 14,
-          gear: ['TM', 'indukcja'],
-          macros: { kcal: 730, p: 54, c: 22, f: 45 },
-          ingredients: [
-            { item: 'Jajka rozmiar L', amount: 5, unit: 'szt.' },
-            { item: 'Szynka wieprzowa lub drobiowa', amount: 65, unit: 'g' },
-            { item: 'Ser gouda lub cheddar (tarty)', amount: 40, unit: 'g' },
-            { item: 'Masło klarowane na patelnię', amount: 10, unit: 'g' },
-            { item: 'Chleb tostowy (dodatek)', amount: 40, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wrzuć szynkę i ser (jeśli w kawałku) — rozdrobnij: 4 s / obr. 4. Przełóż do miseczki.',
-            'TM: Wbij 5 jajek, dodaj sól i pieprz. Roztrzep: 12 s / obr. 4.',
-            'Indukcja: Rozgrzej patelnię z masłem klarowanym (moc 5/9), wlej masę jajeczną.',
-            'Gdy spód się zetnie, posyp szynką z serem, złóż na pół i duś pod przykryciem 2 min. Podaj z pieczywem.'
-          ]
-        },
-        {
-          id: 's04',
-          name: 'Tortilla śniadaniowa z jajkiem, kiełbasą i sosem czosnkowym',
-          cat: 'sniadanie',
-          timeTag: 'A',
-          min: 15,
-          gear: ['TM', 'AF'],
-          macros: { kcal: 840, p: 44, c: 70, f: 40 },
-          ingredients: [
-            { item: 'Tortilla pszenna duża', amount: 2, unit: 'szt.' },
-            { item: 'Jajka rozmiar L', amount: 3, unit: 'szt.' },
-            { item: 'Kiełbasa śląska w plastry', amount: 70, unit: 'g' },
-            { item: 'Jogurt grecki', amount: 35, unit: 'g' },
-            { item: 'Czosnek', amount: 1, unit: 'ząbek' },
-            { item: 'Ser żółty', amount: 30, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wrzuć czosnek — 4 s / obr. 7. Zgarnij na dno, dodaj jogurt grecki, sól i pieprz: 12 s / obr. 3,5. Przełóż sos.',
-            'TM: Do naczynia włóż kiełbasę i wbij 3 jajka — 4 min / 95°C / obr. 1,5 (revers).',
-            'Posmaruj tortille sosem czosnkowym, wyłóż jajecznicę z kiełbasą i ser, ciasno zawiń.',
-            'AF: Opiecz zawinięte tortille w Air Fryerze: 190°C / 4 min do chrupkości.'
-          ]
-        },
-        {
-          id: 's05',
-          name: 'Twarogowy krem waniliowy z bułką i miodem',
-          cat: 'sniadanie',
-          timeTag: 'A',
-          min: 8,
-          gear: ['TM'],
-          macros: { kcal: 660, p: 48, c: 78, f: 14 },
-          ingredients: [
-            { item: 'Twaróg półtłusty', amount: 180, unit: 'g' },
-            { item: 'Skyr naturalny', amount: 150, unit: 'g' },
-            { item: 'Miód płynny', amount: 25, unit: 'g' },
-            { item: 'Cukier waniliowy', amount: 8, unit: 'g' },
-            { item: 'Bułka pszenna świeża', amount: 100, unit: 'g' }
-          ],
-          steps: [
-            'TM: Włóż twaróg, skyr, miód i cukier waniliowy do naczynia miksującego.',
-            'TM: Zmiksuj na gładki, puszysty krem: 30 s / obr. 5.',
-            'Zgarnij ścianki kopystką i w razie potrzeby powtórz 10 s / obr. 4.',
-            'Podaj z przekrojoną bułką (opcjonalnie podgrzaną 1 min w AF).'
-          ]
-        },
+        // --- 25 ŚNIADAŃ ---
+        mkR('s01','Jajecznica na maśle z boczkiem i grzankami','sniadanie',12,['TM','AF'],'95°C','obr. 1.5 rev',[780,42,58,41],
+          [['Jajka L',5,'szt.'],['Boczek wędzony',80,'g'],['Masło',15,'g'],['Chleb wiejski',90,'g']],
+          [['AF','Grzanki 190°C / 4–5 min'],['TM','Boczek 3m + jajka 4m / 95°C']],
+          ['AF: Wrzuć kromki chleba — 190°C / 4–5 min na złote grzanki.','TM: Boczek + masło — 3 min / 100°C / obr. 2 (revers).','TM: Wbij jajka, dodaj sól i pieprz — 4 min / 95°C / obr. 1.5 (revers).','Podaj jajecznicę z gorącymi grzankami.']),
+        mkR('s02','Owsianka na mleku z twarogiem i masłem orzechowym','sniadanie',10,['TM'],'90°C','obr. 2 rev',[760,52,78,26],
+          [['Płatki owsiane',90,'g'],['Mleko 2%',300,'ml'],['Twaróg półtłusty',100,'g'],['Masło orzechowe',20,'g'],['Cynamon',2,'g']],
+          [['TM','Gotowanie 7m / 90°C + kremowanie']],
+          ['TM: Mleko + płatki + sól — 7 min / 90°C / obr. 2 (revers).','TM: Dodaj twaróg i cynamon — 15 s / obr. 4.','TM: Podgrzej całość — 1 min / 80°C / obr. 2 (revers).','Przełóż do miski i nałóż masło orzechowe.']),
+        mkR('s03','Omlet na 5 jaj z szynką i żółtym serem','sniadanie',14,['TM','indukcja'],'—','obr. 4',[730,54,22,45],
+          [['Jajka L',5,'szt.'],['Szynka wieprzowa',65,'g'],['Ser gouda',40,'g'],['Masło klarowane',10,'g'],['Chleb tostowy',40,'g']],
+          [['TM','Siekanie dodatków 4s + masa jajeczna'],['Indukcja','Smażenie pod przykryciem 5 min']],
+          ['TM: Szynka + ser — 4 s / obr. 4, przełóż do miseczki.','TM: Wbij 5 jaj, sól i pieprz — 12 s / obr. 4.','Indukcja: Wlej masę na rozgrzane masło klarowane.','Posyp szynką z serem, złóż na pół i duś 2 min.']),
+        mkR('s04','Tortilla śniadaniowa z jajkiem i kiełbasą','sniadanie',15,['TM','AF'],'95°C','obr. 1.5 rev',[840,44,70,40],
+          [['Tortilla pszenna',2,'szt.'],['Jajka L',3,'szt.'],['Kiełbasa śląska',70,'g'],['Jogurt grecki',35,'g'],['Ser cheddar',30,'g'],['Czosnek',1,'ząbek']],
+          [['TM','Dip czosnkowy + jajka z kiełbasą'],['AF','Opiekanie tortilli 190°C / 4 min']],
+          ['TM: Czosnek 4 s / obr. 7, jogurt + sól — 12 s / obr. 3.5. Odłóż.','TM: Kiełbasa w plastry + jajka — 4 min / 95°C / obr. 1.5 (revers).','Zawiń farsz, ser i sos w tortille.','AF: Opiecz 190°C / 4 min do chrupkości.']),
+        mkR('s05','Twarogowy krem waniliowy z bułką i miodem','sniadanie',8,['TM'],'—','obr. 5',[660,48,78,14],
+          [['Twaróg półtłusty',180,'g'],['Skyr naturalny',150,'g'],['Miód płynny',25,'g'],['Bułka kajzerka',100,'g']],
+          [['TM','Kremowanie 30s / obr. 5']],
+          ['TM: Twaróg, skyr i miód — zmiksuj 30 s / obr. 5 na puszysty krem.','Przełóż do miski i podaj z kajzerką.']),
+        mkR('s06','Tosty francuskie białkowe z dżemem','sniadanie',14,['TM','indukcja'],'—','obr. 4',[710,42,88,18],
+          [['Chleb tostowy',120,'g'],['Jajka L',2,'szt.'],['Mleko 2%',100,'ml'],['Odżywka WPC',25,'g'],['Dżem truskawkowy',30,'g'],['Masło',10,'g']],
+          [['TM','Masa jajeczna 15s'],['Indukcja','Smażenie po 2 min / stronę']],
+          ['TM: Jajka, mleko i odżywka WPC — 15 s / obr. 4.','Namocz kromki chleba w masie z obu stron.','Indukcja: Smaż na maśle po 2 min z każdej strony, podaj z dżemem.']),
+        mkR('s07','Szakszuka łagodna na 4 jajkach z bułką','sniadanie',18,['TM','indukcja'],'100°C','obr. 1 rev',[690,34,58,34],
+          [['Jajka L',4,'szt.'],['Passata pomidorowa',250,'g'],['Papryka czerwona',100,'g'],['Cebula',50,'g'],['Oliwa z oliwek',10,'g'],['Bułka pszenna',80,'g']],
+          [['TM','Baza pomidorowa 8m / 100°C'],['Indukcja','Ścinanie jajek pod przykryciem 5m']],
+          ['TM: Cebula + papryka — 5 s / obr. 5, dodaj oliwę — 3 min / 120°C / obr. 1.','TM: Wlej passatę, sól i słodką paprykę — 6 min / 100°C / obr. 1.','Indukcja: Przelej sos na patelnię, zrób 4 dołki, wbij jajka.','Duś pod przykryciem 5 min, podaj z bułką.']),
+        mkR('s08','Tosty z szynką, jajkiem sadzonym i serem','sniadanie',12,['AF','indukcja'],'—','—',[740,42,56,36],
+          [['Chleb tostowy',100,'g'],['Jajka L',3,'szt.'],['Szynka wieprzowa',70,'g'],['Ser cheddar',45,'g'],['Masło',10,'g']],
+          [['AF','Tosty z serem 190°C / 5 min'],['Indukcja','Jajka sadzone 4 min']],
+          ['AF: Posmaruj chleb masłem, ułóż szynkę i cheddar — 190°C / 5 min.','Indukcja: Usmaż 3 jajka sadzone na odrobinie masła.','Połóż jajka na gorących tostach, dopraw solą i pieprzem.']),
+        mkR('s09','Kasza manna na mleku z bananem i WPC','sniadanie',10,['TM'],'90°C','obr. 3',[680,40,104,10],
+          [['Kasza manna',80,'g'],['Mleko 2%',350,'ml'],['Odżywka WPC',25,'g'],['Banan',120,'g'],['Cynamon',2,'g']],
+          [['TM','Gotowanie manny 6m / 90°C']],
+          ['TM: Mleko + kasza manna — 6 min / 90°C / obr. 3.','TM: Po lekkim przestudzeniu dodaj WPC — 15 s / obr. 3.','Przełóż do miski, dodaj pokrojonego banana i cynamon.']),
+        mkR('s10','Jajka na twardo w sosie majonezowo-musztardowym z pieczywem','sniadanie',16,['TM'],'100°C','obr. 1',[720,38,54,38],
+          [['Jajka L',4,'szt.'],['Majonez',30,'g'],['Jogurt grecki',40,'g'],['Musztarda łagodna',15,'g'],['Chleb żytni',110,'g']],
+          [['TM','Gotowanie jajek 13m / Varoma']],
+          ['TM: Wlej 500 ml wody, jajka do koszyczka — 13 min / Varoma / obr. 1.','Obierz i przekrój jajka na połówki.','Wymieszaj majonez, jogurt, musztardę, sól i pieprz.','Polej jajka sosem i podaj z chlebem.']),
+        mkR('s11','Naleśniki białkowe z twarogiem i miodem','sniadanie',18,['TM','indukcja'],'—','obr. 5',[790,54,88,22],
+          [['Mąka pszenna',85,'g'],['Mleko 2%',200,'ml'],['Jajka L',2,'szt.'],['Twaróg półtłusty',140,'g'],['Odżywka WPC',20,'g'],['Miód',25,'g']],
+          [['TM','Ciasto 20s / obr. 5'],['Indukcja','Smażenie 3–4 naleśników']],
+          ['TM: Mąka, mleko, jajka i WPC — 20 s / obr. 5.','Indukcja: Usmaż cienkie naleśniki na lekko natłuszczonej patelni.','Posmaruj twarogiem wymieszanym z miodem i zwiń.']),
+        mkR('s12','Zapiekanki bagietkowe z szynką i serem z AF','sniadanie',10,['AF'],'—','—',[750,38,76,30],
+          [['Bagietka pszenna',120,'g'],['Szynka wieprzowa',90,'g'],['Ser gouda',70,'g'],['Ketchup',25,'g'],['Masło',10,'g']],
+          [['AF','Zapiekanie 195°C / 6 min']],
+          ['Przekrój bagietkę wzdłuż, posmaruj masłem i ketchupem.','Ułóż szynkę i starty ser gouda.','AF: Zapiekaj 195°C / 6 min do rozpuszczenia sera.']),
+        mkR('s13','Kanapki na ciepło z indykiem, serem i pomidorem','sniadanie',12,['AF'],'—','—',[690,46,66,24],
+          [['Chleb wiejski',120,'g'],['Pierś z indyka (wędlina)',100,'g'],['Ser cheddar',45,'g'],['Pomidor',70,'g'],['Masło',10,'g']],
+          [['AF','Opiekanie 190°C / 5 min']],
+          ['Posmaruj chleb masłem, ułóż indyka, pomidora i cheddar.','AF: Opiecz 190°C / 5 min do chrupkości.']),
+        mkR('s14','Ryż na mleku z jabłkiem i cynamonem','sniadanie',24,['TM'],'95°C','obr. 1 rev',[720,26,118,14],
+          [['Ryż biały',95,'g'],['Mleko 2%',350,'ml'],['Jabłko',140,'g'],['Odżywka WPC',20,'g'],['Cynamon',3,'g']],
+          [['TM','Gotowanie ryżu 20m / 95°C']],
+          ['TM: Mleko + ryż + szczypta soli — 20 min / 95°C / obr. 1 (revers).','TM: Dodaj starte jabłko, cynamon i WPC — 2 min / 80°C / obr. 2 (revers).','Przełóż do miski i podaj ciepłe.']),
+        mkR('s15','Bułki z jajkiem, boczkiem i serem (McMuffin domowy)','sniadanie',14,['AF','indukcja'],'—','—',[780,40,60,40],
+          [['Bułka pszenna',2,'szt.'],['Jajka L',2,'szt.'],['Boczek wędzony',60,'g'],['Ser cheddar',40,'g'],['Masło',10,'g']],
+          [['AF','Boczek + bułki 195°C / 6 min'],['Indukcja','Jajka sadzone 4 min']],
+          ['AF: Boczek piecz 195°C / 6 min; na 2 ostatnie minuty dorzuć bułki.','Indukcja: Usmaż jajka sadzone.','Złóż bułki z serem, jajkiem i chrupiącym boczkiem.']),
+        mkR('s16','Pasta jajeczna ze szczypiorkiem i chlebem','sniadanie',16,['TM'],'100°C','obr. 3',[680,36,56,34],
+          [['Jajka L',4,'szt.'],['Majonez',25,'g'],['Jogurt grecki',30,'g'],['Szczypiorek',10,'g'],['Chleb wiejski',110,'g']],
+          [['TM','Gotowanie 13m + siekanie 5s']],
+          ['TM: Ugotuj jajka w koszyczku — 13 min / Varoma / obr. 1.','Obierz jajka, wrzuć z majonezem i jogurtem — 5 s / obr. 3.','Dodaj szczypiorek, sól, pieprz i podaj z chlebem.']),
+        mkR('s17','Gofry proteinowe z jogurtem i dżemem','sniadanie',16,['TM'],'—','obr. 5',[690,46,84,16],
+          [['Mąka pszenna',80,'g'],['Odżywka WPC',30,'g'],['Jajko L',1,'szt.'],['Mleko 2%',140,'ml'],['Skyr',100,'g'],['Dżem',30,'g']],
+          [['TM','Ciasto 20s / obr. 5']],
+          ['TM: Zmiksuj mąkę, WPC, jajko i mleko — 20 s / obr. 5.','Upiecz w gofrownicy lub na patelni jako placuszki.','Podaj ze skyrem i dżemem.']),
+        mkR('s18','Owsianka czekoladowa z bananem i orzechami','sniadanie',10,['TM'],'90°C','obr. 2 rev',[770,40,94,25],
+          [['Płatki owsiane',90,'g'],['Mleko 2%',300,'ml'],['Kakao naturalne',15,'g'],['Odżywka WPC',25,'g'],['Banan',100,'g'],['Masło orzechowe',15,'g']],
+          [['TM','Gotowanie 7m / 90°C']],
+          ['TM: Mleko, płatki i kakao — 7 min / 90°C / obr. 2 (revers).','WMieszaj WPC przez 15 s / obr. 3.','Udekoruj bananem i masłem orzechowym.']),
+        mkR('s19','Parówki zapiekane w tortilli z serem i ketchupem','sniadanie',12,['AF'],'—','—',[810,36,68,42],
+          [['Parówki wieprzowe',150,'g'],['Tortilla pszenna',2,'szt.'],['Ser gouda',60,'g'],['Ketchup',25,'g']],
+          [['AF','Pieczenie 190°C / 7 min']],
+          ['Posmaruj tortille ketchupem, posyp serem i zawiń w każdą parówkę.','AF: Piecz 190°C / 7 min do zarumienienia.']),
+        mkR('s20','Jajecznica na kiełbasie wiejskiej z cebulą','sniadanie',13,['TM'],'95°C','obr. 1.5 rev',[760,44,44,44],
+          [['Jajka L',4,'szt.'],['Kiełbasa wiejska',100,'g'],['Cebula',50,'g'],['Masło',10,'g'],['Chleb żytni',80,'g']],
+          [['TM','Cebula+kiełbasa 4m + jajka 4m']],
+          ['TM: Cebula — 4 s / obr. 5, dodaj masło i kiełbasę — 4 min / 120°C / obr. 1 (revers).','TM: Wbij jajka, dopraw — 4 min / 95°C / obr. 1.5 (revers).','Podaj z chlebem żytnim.']),
+        mkR('s21','Bagel / bułka z twarożkiem i kurczakiem','sniadanie',10,['AF'],'—','—',[670,48,70,20],
+          [['Bułka pszenna',120,'g'],['Pierś z kurczaka (pieczona)',120,'g'],['Serek śmietankowy',40,'g'],['Ogórek zielony',60,'g']],
+          [['AF','Podpieczenie bułki 185°C / 3 min']],
+          ['AF: Podpiecz przekrojoną bułkę 185°C / 3 min.','Posmaruj serkiem, ułóż plastry kurczaka i ogórka.']),
+        mkR('s22','Frittata piekarnikowa z ziemniakiem i szynką','sniadanie',24,['TM','piekarnik'],'—','obr. 4',[740,48,54,34],
+          [['Jajka L',4,'szt.'],['Ziemniaki ugotowane',180,'g'],['Szynka wieprzowa',80,'g'],['Ser cheddar',40,'g'],['Mleko 2%',50,'ml']],
+          [['TM','Masa jajeczna 15s'],['Piekarnik','Pieczenie 190°C / 18 min']],
+          ['Ułóż pokrojone ziemniaki i szynkę w naczyniu żaroodpornym.','TM: Roztrzep jajka z mlekiem i solą — 15 s / obr. 4.','Zalej składniki, posyp serem i piecz 190°C / 18 min.']),
+        mkR('s23','Granola z jogurtem greckim i bananem','sniadanie',5,['—'],'—','—',[710,32,88,24],
+          [['Granola chrupiąca',90,'g'],['Jogurt grecki',200,'g'],['Odżywka WPC',20,'g'],['Banan',120,'g'],['Miód',15,'g']],
+          [['—','Bez gotowania — 5 min']],
+          ['Wymieszaj jogurt grecki z odżywką WPC.','Wsyp granolę, dodaj pokrojonego banana i polej miodem.']),
+        mkR('s24','Kajzerki z twarogiem, dżemem i orzechami','sniadanie',6,['—'],'—','—',[720,38,94,20],
+          [['Bułka kajzerka',2,'szt.'],['Twaróg półtłusty',160,'g'],['Dżem malinowy',40,'g'],['Masło orzechowe',20,'g']],
+          [['—','Bez gotowania — 6 min']],
+          ['Przekrój kajzerki i posmaruj cienko masłem orzechowym.','Nałóż rozgnieciony twaróg i dżem malinowy.']),
+        mkR('s25','Placuszki bananowo-owsiane z skyrem','sniadanie',16,['TM','indukcja'],'—','obr. 6',[720,42,96,16],
+          [['Banan',130,'g'],['Płatki owsiane',80,'g'],['Jajka L',2,'szt.'],['Skyr',100,'g'],['Odżywka WPC',20,'g'],['Olej rzepakowy',6,'g']],
+          [['TM','Ciasto 25s / obr. 6'],['Indukcja','Smażenie placuszków 6 min']],
+          ['TM: Banan, płatki, jajka i WPC — 25 s / obr. 6.','Indukcja: Smaż małe placuszki na kropli oleju po 2,5 min na stronę.','Podaj z kleksem skyru.']),
 
-        // --- OBIADY (6) ---
-        {
-          id: 'o01',
-          name: 'Kurczak teriyaki z ryżem jaśminowym i sezamem',
-          cat: 'obiad',
-          timeTag: 'B',
-          min: 28,
-          gear: ['TM', 'AF', 'indukcja'],
-          macros: { kcal: 960, p: 68, c: 118, f: 22 },
-          ingredients: [
-            { item: 'Pierś z kurczaka (kostka)', amount: 300, unit: 'g' },
-            { item: 'Ryż jaśminowy (suchy)', amount: 110, unit: 'g' },
-            { item: 'Sos sojowy jasny', amount: 35, unit: 'ml' },
-            { item: 'Miód', amount: 20, unit: 'g' },
-            { item: 'Ocet ryżowy lub jabłkowy', amount: 10, unit: 'ml' },
-            { item: 'Czosnek', amount: 2, unit: 'ząbki' },
-            { item: 'Imbir mielony', amount: 3, unit: 'g' },
-            { item: 'Skrobia ziemniaczana', amount: 10, unit: 'g' },
-            { item: 'Olej rzepakowy', amount: 10, unit: 'g' },
-            { item: 'Sezam', amount: 8, unit: 'g' }
-          ],
-          steps: [
-            'Indukcja: Przepłucz ryż i ugotuj w osolonej wodzie (ok. 12 min), odcedź i trzymaj pod przykryciem.',
-            'AF: Wymieszaj kurczaka z 10 g oleju, pieprzem i 5 g skrobi. Piecz w Air Fryerze: 195°C / 12–14 min, w połowie potrząśnij.',
-            'TM: Wrzuć czosnek — 5 s / obr. 7, zgarnij kopystką.',
-            'TM: Dodaj sos sojowy, miód, ocet, imbir oraz 5 g skrobi rozmieszane w 60 ml wody. Gotuj: 4 min / 100°C / obr. 2,5.',
-            'TM: Wrzuć upieczonego kurczaka do sosu: 1 min / 95°C / obr. 1 (revers). Podaj na ryżu, posyp sezamem.'
-          ]
-        },
-        {
-          id: 'o02',
-          name: 'Zapiekanka makaronowa z wołowiną i mozzarellą',
-          cat: 'obiad',
-          timeTag: 'B',
-          min: 35,
-          gear: ['TM', 'indukcja', 'piekarnik'],
-          macros: { kcal: 920, p: 59, c: 82, f: 37 },
-          ingredients: [
-            { item: 'Makaron rigatoni lub penne (suchy)', amount: 90, unit: 'g' },
-            { item: 'Wołowina mielona', amount: 250, unit: 'g' },
-            { item: 'Passata pomidorowa', amount: 220, unit: 'g' },
-            { item: 'Cebula biała', amount: 60, unit: 'g' },
-            { item: 'Czosnek', amount: 2, unit: 'ząbki' },
-            { item: 'Oliwa z oliwek', amount: 12, unit: 'g' },
-            { item: 'Mozzarella starta', amount: 65, unit: 'g' },
-            { item: 'Oregano i papryka słodka', amount: 10, unit: 'g' }
-          ],
-          steps: [
-            'Indukcja: Ugotuj makaron al dente (2 min krócej niż na opakowaniu) i odcedź.',
-            'TM: Wrzuć cebulę i czosnek — 5 s / obr. 5, zgarnij na dno.',
-            'TM: Wlej oliwę i zeszklij: 3 min / 120°C / obr. 1,5.',
-            'TM: Dodaj rozkruszoną wołowinę, passatę, oregano, paprykę i sól. Gotuj: 12 min / 100°C / obr. 1 (revers).',
-            'Piekarnik: Wymieszaj makaron z sosem w naczyniu żaroodpornym, przykryj mozzarellą i zapiekaj: 200°C / 10–12 min.'
-          ]
-        },
-        {
-          id: 'o03',
-          name: 'Schabowy po polsku z ziemniakami i mizerią',
-          cat: 'obiad',
-          timeTag: 'B',
-          min: 35,
-          gear: ['TM', 'indukcja'],
-          macros: { kcal: 1020, p: 60, c: 98, f: 42 },
-          ingredients: [
-            { item: 'Schab bez kości', amount: 200, unit: 'g' },
-            { item: 'Jajko rozmiar L', amount: 1, unit: 'szt.' },
-            { item: 'Bułka tarta', amount: 35, unit: 'g' },
-            { item: 'Ziemniaki obrane', amount: 350, unit: 'g' },
-            { item: 'Ogórek zielony', amount: 150, unit: 'g' },
-            { item: 'Śmietana 18%', amount: 60, unit: 'g' },
-            { item: 'Olej do smażenia', amount: 15, unit: 'g' }
-          ],
-          steps: [
-            'Indukcja: Wstaw pokrojone ziemniaki do osolonej wody i gotuj ok. 18–20 min do miękkości.',
-            'TM: Wrzuć ogórek pokrojony w duże kawałki — rozdrobnij: 4 s / obr. 4. Odsącz lekko, wymieszaj ze śmietaną, solą i pieprzem.',
-            'Rozbij schab tłuczkiem, dopraw solą i pieprzem, obtocz kolejno w roztrzepanym jajku i bułce tartej.',
-            'Indukcja: Usmaż kotleta na oleju po 3–4 min z każdej strony na złoty kolor. Podaj z ziemniakami i mizerią.'
-          ]
-        },
-        {
-          id: 'o04',
-          name: 'Wołowy bowl smash-style z frytkami z AF i sosem burgerowym',
-          cat: 'obiad',
-          timeTag: 'B',
-          min: 30,
-          gear: ['TM', 'AF', 'indukcja'],
-          macros: { kcal: 1080, p: 64, c: 96, f: 48 },
-          ingredients: [
-            { item: 'Wołowina mielona 15%', amount: 220, unit: 'g' },
-            { item: 'Ziemniaki na frytki', amount: 320, unit: 'g' },
-            { item: 'Ser cheddar (plastry)', amount: 40, unit: 'g' },
-            { item: 'Majonez', amount: 25, unit: 'g' },
-            { item: 'Ketchup', amount: 15, unit: 'g' },
-            { item: 'Ogórek konserwowy', amount: 40, unit: 'g' },
-            { item: 'Oliwa', amount: 10, unit: 'g' }
-          ],
-          steps: [
-            'AF: Pokrój ziemniaki w słupki, wymieszaj z oliwą i solą. Piecz w Air Fryerze: 200°C / 18–20 min, potrząsaj co 6 min.',
-            'TM: Wrzuć ogórek konserwowy — 4 s / obr. 5. Dodaj majonez, ketchup i pieprz, wymieszaj sos: 10 s / obr. 3,5.',
-            'Indukcja: Rozgrzej mocno suchą patelnię (moc 8/9), rozgnieć wołowinę płasko, dopraw i smaż po 2,5 min na stronę. Na koniec połóż cheddar.',
-            'Ułóż frytki w misce, na wierzch wrzuć wołowinę z rozpuszczonym serem i polej sosem burgerowym.'
-          ]
-        },
-        {
-          id: 'o05',
-          name: 'Makaron rigatoni w kremowym sosie pomidorowo-śmietanowym z kurczakiem',
-          cat: 'obiad',
-          timeTag: 'A',
-          min: 20,
-          gear: ['TM', 'indukcja'],
-          macros: { kcal: 940, p: 62, c: 112, f: 26 },
-          ingredients: [
-            { item: 'Makaron rigatoni (suchy)', amount: 130, unit: 'g' },
-            { item: 'Pierś z kurczaka (kostka)', amount: 220, unit: 'g' },
-            { item: 'Passata pomidorowa', amount: 200, unit: 'g' },
-            { item: 'Śmietanka 18%', amount: 70, unit: 'ml' },
-            { item: 'Czosnek', amount: 2, unit: 'ząbki' },
-            { item: 'Oliwa', amount: 10, unit: 'g' }
-          ],
-          steps: [
-            'Indukcja: Ugotuj makaron w osolonej wodzie (ok. 10 min) i odcedź.',
-            'TM: Wrzuć czosnek — 4 s / obr. 7, dodaj oliwę: 2 min / 120°C / obr. 1,5.',
-            'TM: Dodaj kurczaka, passatę, śmietankę, sól, pieprz i bazylię. Gotuj: 11 min / 100°C / obr. 1 (revers).',
-            'Wymieszaj odcedzony makaron bezpośrednio z sosem i podawaj gorące.'
-          ]
-        },
-        {
-          id: 'o06',
-          name: 'Gulasz wieprzowy z kluskami śląskimi',
-          cat: 'obiad',
-          timeTag: 'B',
-          min: 40,
-          gear: ['TM', 'indukcja'],
-          macros: { kcal: 990, p: 56, c: 108, f: 35 },
-          ingredients: [
-            { item: 'Łopatka wieprzowa (kostka)', amount: 220, unit: 'g' },
-            { item: 'Kluski śląskie (gotowe)', amount: 260, unit: 'g' },
-            { item: 'Cebula', amount: 80, unit: 'g' },
-            { item: 'Papryka czerwona', amount: 100, unit: 'g' },
-            { item: 'Bulion wołowy/drobiowy', amount: 250, unit: 'ml' },
-            { item: 'Koncentrat pomidorowy', amount: 20, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wrzuć cebulę i paprykę — posiekaj: 5 s / obr. 5, zgarnij na dno.',
-            'TM: Dodaj łopatkę wieprzową, bulion, koncentrat, słodką paprykę, sól i liść laurowy. Duś: 28 min / 100°C / obr. 1 (revers).',
-            'Indukcja: W międzyczasie ugotuj kluski śląskie w osolonej wodzie (ok. 3 min od wypłynięcia).',
-            'Podaj gorący gulasz z odcedzonymi kluskami śląskimi.'
-          ]
-        },
+        // --- 30 OBIADÓW ---
+        mkR('o01','Kurczak teriyaki z ryżem jaśminowym i sezamem','obiad',28,['TM','AF','indukcja'],'100°C','obr. 2.5',[960,68,118,22],
+          [['Pierś z kurczaka',300,'g'],['Ryż jaśminowy',110,'g'],['Sos sojowy jasny',35,'ml'],['Miód',20,'g'],['Czosnek',2,'ząbki'],['Skrobia ziemniaczana',10,'g'],['Olej rzepakowy',10,'g'],['Sezam',8,'g']],
+          [['Indukcja','Ryż jaśminowy 12 min'],['AF','Kurczak 195°C / 13 min'],['TM','Sos teriyaki 4m / 100°C']],
+          ['Indukcja: Przepłucz ryż i ugotuj w osolonej wodzie (12 min), odcedź.','AF: Kurczak + olej + pieprz + 5g skrobi — piecz 195°C / 13 min.','TM: Czosnek 5 s / obr. 7, dodaj sos sojowy, miód i 5g skrobi w 60 ml wody.','TM: Gotuj 4 min / 100°C / obr. 2.5. Dodaj kurczaka: 1 min / 95°C / obr. 1 (revers).','Podaj na ryżu i posyp sezamem.']),
+        mkR('o02','Zapiekanka makaronowa z wołowiną i mozzarellą','obiad',35,['TM','indukcja','piekarnik'],'100°C','obr. 1 rev',[920,59,82,37],
+          [['Makaron rigatoni',90,'g'],['Wołowina mielona',250,'g'],['Passata pomidorowa',220,'g'],['Cebula',60,'g'],['Czosnek',2,'ząbki'],['Oliwa z oliwek',12,'g'],['Mozzarella starta',65,'g']],
+          [['Indukcja','Makaron al dente 8 min'],['TM','Sos mięsny 12m / 100°C'],['Piekarnik','Zapiekanie 200°C / 11 min']],
+          ['Indukcja: Ugotuj makaron al dente (2 min krócej niż na opakowaniu).','TM: Cebula + czosnek 5 s / obr. 5, oliwa — 3 min / 120°C / obr. 1.5.','TM: Wołowina, passata, oregano i sól — 12 min / 100°C / obr. 1 (revers).','Piekarnik: Wymieszaj z makaronem, przykryj mozzarellą, piecz 200°C / 11 min.']),
+        mkR('o03','Schabowy po polsku z ziemniakami i mizerią','obiad',35,['TM','indukcja'],'—','obr. 4',[1020,60,98,42],
+          [['Schab bez kości',200,'g'],['Jajko L',1,'szt.'],['Bułka tarta',35,'g'],['Ziemniaki',350,'g'],['Ogórek zielony',150,'g'],['Śmietana 18%',60,'g'],['Olej rzepakowy',15,'g']],
+          [['Indukcja','Ziemniaki 18m + schabowy 7m'],['TM','Mizeria 4s / obr. 4']],
+          ['Indukcja: Gotuj obrane ziemniaki w osolonej wodzie ok. 18 min.','TM: Ogórek w kawałkach — 4 s / obr. 4. Odsącz, wymieszaj ze śmietaną i solą.','Rozbij schab, obtocz w jajku i bułce tartej.','Indukcja: Smaż na oleju po 3.5 min z każdej strony.']),
+        mkR('o04','Wołowy bowl smash-style z frytkami z AF','obiad',30,['TM','AF','indukcja'],'—','obr. 5',[1080,64,96,48],
+          [['Wołowina mielona',220,'g'],['Ziemniaki',320,'g'],['Ser cheddar',40,'g'],['Majonez',25,'g'],['Ketchup',15,'g'],['Ogórek konserwowy',40,'g'],['Oliwa',10,'g']],
+          [['AF','Frytki 200°C / 18–20 min'],['TM','Sos burgerowy 15s'],['Indukcja','Smash wołowy 5 min']],
+          ['AF: Ziemniaki w słupki + oliwa + sól — 200°C / 18–20 min.','TM: Ogórek 4 s / obr. 5, dodaj majonez i ketchup — 10 s / obr. 3.5.','Indukcja: Rozgnieć wołowinę na gorącej patelni, smaż po 2.5 min na stronę, nałóż ser.','Ułóż wszystko w misce i polej sosem.']),
+        mkR('o05','Rigatoni pomidorowo-śmietanowe z kurczakiem','obiad',20,['TM','indukcja'],'100°C','obr. 1 rev',[940,62,112,26],
+          [['Makaron rigatoni',130,'g'],['Pierś z kurczaka',220,'g'],['Passata pomidorowa',200,'g'],['Śmietanka 18%',70,'ml'],['Czosnek',2,'ząbki'],['Oliwa',10,'g']],
+          [['Indukcja','Makaron 10 min'],['TM','Sos 11m / 100°C']],
+          ['Indukcja: Ugotuj makaron w osolonej wodzie i odcedź.','TM: Czosnek 4 s / obr. 7, oliwa — 2 min / 120°C / obr. 1.5.','TM: Kurczak, passata, śmietanka, sól i bazylia — 11 min / 100°C / obr. 1 (revers).','Połącz gorący sos z makaronem.']),
+        mkR('o06','Gulasz wieprzowy z kluskami śląskimi','obiad',40,['TM','indukcja'],'100°C','obr. 1 rev',[990,56,108,35],
+          [['Łopatka wieprzowa',220,'g'],['Kluski śląskie',260,'g'],['Cebula',80,'g'],['Papryka czerwona',100,'g'],['Bulion drobiowy',250,'ml'],['Koncentrat pomidorowy',20,'g']],
+          [['TM','Duszenie gulaszu 28m / 100°C'],['Indukcja','Kluski 3 min']],
+          ['TM: Cebula + papryka 5 s / obr. 5, zgarnij na dno.','TM: Łopatka, bulion, koncentrat, papryka słodka i sól — 28 min / 100°C / obr. 1 (revers).','Indukcja: Ugotuj kluski śląskie i podaj z gulaszem.']),
+        mkR('o07','Kurczak curry łagodny z ryżem basmati','obiad',25,['TM','indukcja'],'100°C','obr. 1 rev',[910,64,112,22],
+          [['Pierś z kurczaka',260,'g'],['Ryż basmati',105,'g'],['Mleczko kokosowe light',150,'ml'],['Cebula',60,'g'],['Curry łagodne',8,'g'],['Oliwa',8,'g']],
+          [['Indukcja','Ryż basmati 11 min'],['TM','Sos curry 12m / 100°C']],
+          ['Indukcja: Ugotuj ryż basmati w osolonej wodzie.','TM: Cebula 5 s / obr. 5, oliwa + curry — 2 min / 120°C / obr. 1.5.','TM: Kurczak + mleczko kokosowe + sól — 12 min / 100°C / obr. 1 (revers).','Podaj na ryżu basmati.']),
+        mkR('o08','Spaghetti bolognese z wołowiną i parmezanem','obiad',30,['TM','indukcja'],'100°C','obr. 1 rev',[950,60,104,30],
+          [['Makaron spaghetti',120,'g'],['Wołowina mielona',230,'g'],['Passata pomidorowa',240,'g'],['Cebula',60,'g'],['Marchew',60,'g'],['Parmezan',25,'g'],['Oliwa',10,'g']],
+          [['Indukcja','Spaghetti 9 min'],['TM','Bolognese 16m / 100°C']],
+          ['Indukcja: Ugotuj spaghetti al dente, odcedź.','TM: Cebula + marchew — 6 s / obr. 5, oliwa — 3 min / 120°C / obr. 1.','TM: Wołowina + passata + oregano + sól — 14 min / 100°C / obr. 1 (revers).','Podaj z makaronem i startym parmezanem.']),
+        mkR('o09','Tagliatelle Alfredo z kurczakiem i parmezanem','obiad',22,['TM','indukcja'],'95°C','obr. 1 rev',[970,62,102,34],
+          [['Makaron tagliatelle',120,'g'],['Pierś z kurczaka',240,'g'],['Śmietanka 18%',120,'ml'],['Parmezan',35,'g'],['Masło',12,'g'],['Czosnek',2,'ząbki']],
+          [['Indukcja','Tagliatelle 8 min'],['TM','Sos Alfredo 10m / 95°C']],
+          ['Indukcja: Ugotuj makaron tagliatelle al dente.','TM: Czosnek 4 s / obr. 7, masło — 2 min / 120°C / obr. 1.','TM: Kurczak + śmietanka + sól i pieprz — 9 min / 95°C / obr. 1 (revers).','Dodaj parmezan i gorący makaron, wymieszaj.']),
+        mkR('o10','Kotlety mielone z ziemniakami i marchewką','obiad',36,['TM','AF','indukcja'],'—','obr. 4',[980,58,98,38],
+          [['Wołowina i wieprzowina mielona',230,'g'],['Jajko L',1,'szt.'],['Bułka tarta',30,'g'],['Ziemniaki',340,'g'],['Marchew',120,'g'],['Masło',12,'g']],
+          [['AF','Kotlety mielone 195°C / 15 min'],['Indukcja','Ziemniaki + marchewka 18 min']],
+          ['Wymieszaj mięso, jajko, bułkę tartą, sól i pieprz. Uformuj kotlety.','AF: Piecz 195°C / 15 min, w połowie obróć.','Indukcja: Ugotuj ziemniaki i marchewkę z odrobiną masła.']),
+        mkR('o11','Indyk w sosie koperkowym z ryżem','obiad',24,['TM','indukcja'],'100°C','obr. 1 rev',[890,64,108,20],
+          [['Pierś z indyka',260,'g'],['Ryż biały',110,'g'],['Śmietanka 18%',90,'ml'],['Bulion drobiowy',180,'ml'],['Koper świeży',15,'g'],['Mąka pszenna',12,'g']],
+          [['Indukcja','Ryż 12 min'],['TM','Sos koperkowy 12m / 100°C']],
+          ['Indukcja: Ugotuj ryż w osolonej wodzie.','TM: Indyk + bulion + sól — 10 min / 100°C / obr. 1 (revers).','TM: Dodaj śmietankę wymieszaną z mąką i koper — 3 min / 100°C / obr. 1 (revers).','Podaj na ryżu.']),
+        mkR('o12','Karkówka z piekarnika z ziemniakami pieczonymi','obiad',40,['piekarnik'],'—','—',[1040,54,88,52],
+          [['Karkówka wieprzowa',220,'g'],['Ziemniaki',360,'g'],['Oliwa z oliwek',12,'g'],['Czosnek',2,'ząbki'],['Papryka słodka',5,'g']],
+          [['Piekarnik','Wszystko razem 200°C / 35 min']],
+          ['Natrzyj karkówkę czosnkiem, papryką, solą i częścią oliwy.','Pokrój ziemniaki w ósemki, wymieszaj z resztą oliwy i solą.','Piekarnik: Piecz na jednej blasze 200°C / 35 min.']),
+        mkR('o13','Kopytka z sosem mięsno-pomidorowym','obiad',25,['TM','indukcja'],'100°C','obr. 1 rev',[930,52,118,26],
+          [['Kopytka gotowe',320,'g'],['Wołowina mielona',200,'g'],['Passata pomidorowa',200,'g'],['Cebula',50,'g'],['Oliwa',8,'g'],['Parmezan',20,'g']],
+          [['TM','Sos mięsny 12m / 100°C'],['Indukcja','Kopytka 3 min']],
+          ['TM: Cebula 5 s / obr. 5, oliwa — 2 min / 120°C / obr. 1.','TM: Wołowina + passata + oregano — 11 min / 100°C / obr. 1 (revers).','Indukcja: Ugotuj kopytka i podaj z sosem i parmezanem.']),
+        mkR('o14','Pierogi ruskie ze skwarkami z boczku','obiad',18,['TM','indukcja'],'100°C','obr. 1 rev',[880,32,102,38],
+          [['Pierogi ruskie',350,'g'],['Boczek wędzony',80,'g'],['Cebula',50,'g'],['Śmietana 18%',40,'g']],
+          [['Indukcja','Pierogi 4 min'],['TM','Skwarki z cebulą 6m / 120°C']],
+          ['TM: Boczek + cebula — 6 min / 120°C / obr. 1 (revers).','Indukcja: Ugotuj pierogi w osolonej wodzie (3–4 min od wypłynięcia).','Polej skwarkami i podaj ze śmietaną.']),
+        mkR('o15','Chicken Alfredo Bake (zapiekanka makaronowa)','obiad',34,['TM','indukcja','piekarnik'],'95°C','obr. 1 rev',[990,66,94,38],
+          [['Makaron penne',115,'g'],['Pierś z kurczaka',240,'g'],['Śmietanka 18%',110,'ml'],['Mozzarella starta',65,'g'],['Czosnek',2,'ząbki']],
+          [['Indukcja','Penne 8 min'],['TM','Sos 9m / 95°C'],['Piekarnik','Zapiekanie 200°C / 10 min']],
+          ['Indukcja: Ugotuj penne al dente.','TM: Czosnek 4 s / obr. 7, potem kurczak + śmietanka + sól — 9 min / 95°C / obr. 1 (revers).','Piekarnik: Wymieszaj wszystko, przykryj mozzarellą i piecz 200°C / 10 min.']),
+        mkR('o16','Kurczak po meksykańsku z ryżem i kukurydzą','obiad',26,['TM','indukcja'],'100°C','obr. 1 rev',[940,64,122,20],
+          [['Pierś z kurczaka',260,'g'],['Ryż długoziarnisty',110,'g'],['Kukurydza z puszki',100,'g'],['Fasola czerwona',80,'g'],['Passata pomidorowa',160,'g'],['Przyprawa meksykańska',8,'g']],
+          [['Indukcja','Ryż 12 min'],['TM','Sos meksykański 11m / 100°C']],
+          ['Indukcja: Ugotuj ryż w osolonej wodzie.','TM: Kurczak + przyprawa + passata — 10 min / 100°C / obr. 1 (revers).','TM: Dodaj kukurydzę i fasolę — 2 min / 95°C / obr. 1 (revers).','Podaj na ryżu.']),
+        mkR('o17','Penne pesto zielone z kurczakiem i mozzarellą','obiad',20,['TM','indukcja'],'—','obr. 6',[980,60,96,38],
+          [['Makaron penne',120,'g'],['Pierś z kurczaka',220,'g'],['Pesto bazyliowe',50,'g'],['Mozzarella kulka',70,'g'],['Oliwa',8,'g']],
+          [['Indukcja','Penne 10m + kurczak na patelni 7m']],
+          ['Indukcja: Ugotuj penne, odcedź.','Indukcja: Pokrojonego kurczaka usmaż na oliwie (7 min).','Wymieszaj gorący makaron z pesto, kurczakiem i kawałkami mozzarelli.']),
+        mkR('o18','Bataty pieczone z kurczakiem z AF i sosem czosnkowym','obiad',28,['TM','AF'],'—','obr. 3.5',[910,66,98,26],
+          [['Pierś z kurczaka',280,'g'],['Bataty',380,'g'],['Oliwa',10,'g'],['Jogurt grecki',80,'g'],['Majonez',20,'g'],['Czosnek',1,'ząbek']],
+          [['AF','Bataty 195°C / 18m + kurczak 13m'],['TM','Dip czosnkowy 15s']],
+          ['AF: Bataty w kostkę + oliwa + sól — 195°C / 18 min. Kurczaka dorzuć na ostatnie 13 min.','TM: Czosnek 4 s / obr. 7, jogurt + majonez + sól — 15 s / obr. 3.5.','Podaj razem w misce.']),
+        mkR('o19','Strogonow wołowy bez grzybów z kluskami','obiad',36,['TM','indukcja'],'100°C','obr. 1 rev',[970,62,100,34],
+          [['Wołowina (udziec)',230,'g'],['Kluski śląskie',240,'g'],['Cebula',60,'g'],['Ogórek konserwowy',60,'g'],['Passata pomidorowa',160,'g'],['Śmietanka 18%',60,'ml']],
+          [['TM','Strogonow 22m / 100°C'],['Indukcja','Kluski 3 min']],
+          ['TM: Cebula 4 s / obr. 5, dodaj wołowinę, passatę i słodką paprykę — 20 min / 100°C / obr. 1 (revers).','TM: Dodaj ogórek w paski i śmietankę — 3 min / 95°C / obr. 1 (revers).','Podaj z ugotowanymi kluskami śląskimi.']),
+        mkR('o20','Kurczak sweet chili z ryżem jaśminowym','obiad',24,['TM','AF','indukcja'],'100°C','obr. 2',[940,64,124,18],
+          [['Pierś z kurczaka',280,'g'],['Ryż jaśminowy',115,'g'],['Sos sweet chili',45,'g'],['Skrobia ziemniaczana',12,'g'],['Olej',10,'g']],
+          [['Indukcja','Ryż 12 min'],['AF','Kurczak w skrobi 195°C / 13 min']],
+          ['Indukcja: Ugotuj ryż jaśminowy.','AF: Wymieszaj kurczaka ze skrobią, solą i olejem — 195°C / 13 min.','Wymieszaj gorącego kurczaka z sosem sweet chili i podaj na ryżu.']),
+        mkR('o21','Klopsiki drobiowe w sosie pomidorowym z makaronem','obiad',30,['TM','indukcja'],'100°C','obr. 1 rev',[910,62,108,24],
+          [['Mięso mielone z indyka',250,'g'],['Makaron fusilli',115,'g'],['Passata pomidorowa',240,'g'],['Jajko L',1,'szt.'],['Bułka tarta',25,'g']],
+          [['Indukcja','Fusilli 9 min'],['TM','Klopsiki + sos 16m / 100°C']],
+          ['Wymieszaj indyka, jajko, bułkę tartą i sól; uformuj małe klopsiki.','TM: Wlej passatę z oregano, ułóż klopsiki delikatnie i gotuj 15 min / 100°C / obr. 0.5 (revers).','Indukcja: Ugotuj fusilli i podaj z klopsikami.']),
+        mkR('o22','Kebs box domowy z kurczakiem i frytkami z AF','obiad',25,['TM','AF'],'—','obr. 3.5',[990,64,96,36],
+          [['Udko z kurczaka bez kości',240,'g'],['Ziemniaki',320,'g'],['Jogurt grecki',70,'g'],['Majonez',25,'g'],['Czosnek',1,'ząbek'],['Przyprawa gyros',8,'g']],
+          [['AF','Frytki 200°C / 18m + kurczak gyros 14m'],['TM','Sos czosnkowy 15s']],
+          ['AF: Frytki 200°C / 18 min. Kurczaka z przyprawą gyros piecz 195°C / 14 min.','TM: Czosnek 4 s / obr. 7, jogurt + majonez + sól — 15 s / obr. 3.5.','Ułóż frytki, pokrojone mięso i polej sosem.']),
+        mkR('o23','Karkówka duszona w sosie własnym z ziemniakami','obiad',40,['TM','indukcja'],'100°C','obr. 1 rev',[1020,56,92,46],
+          [['Karkówka wieprzowa',220,'g'],['Ziemniaki',350,'g'],['Cebula',70,'g'],['Bulion drobiowy',250,'ml'],['Mąka pszenna',10,'g']],
+          [['TM','Duszenie 32m / 100°C'],['Indukcja','Ziemniaki 18 min']],
+          ['TM: Cebula 4 s / obr. 5, dodaj karkówkę, bulion, sól i majeranek — 30 min / 100°C / obr. 1 (revers).','TM: Zagęść mąką rozrobioną w wodzie — 3 min / 100°C / obr. 1 (revers).','Indukcja: Ugotuj ziemniaki i podaj razem.']),
+        mkR('o24','Burrito bowl z wołowiną, ryżem i serem','obiad',26,['TM','indukcja'],'100°C','obr. 1 rev',[1010,62,110,34],
+          [['Wołowina mielona',220,'g'],['Ryż biały',110,'g'],['Kukurydza',80,'g'],['Ser cheddar',45,'g'],['Ketchup',20,'g'],['Przyprawa taco',6,'g']],
+          [['Indukcja','Ryż 12 min'],['TM','Wołowina taco 11m / 100°C']],
+          ['Indukcja: Ugotuj ryż w osolonej wodzie.','TM: Wołowina + przyprawa taco + ketchup + 50 ml wody — 11 min / 100°C / obr. 1 (revers).','Nałóż na ryż z kukurydzą i startym cheddarem.']),
+        mkR('o25','Kurczak w sosie śmietanowo-serowym z makaronem','obiad',22,['TM','indukcja'],'95°C','obr. 1 rev',[980,64,100,36],
+          [['Pierś z kurczaka',250,'g'],['Makaron penne',115,'g'],['Śmietanka 18%',100,'ml'],['Ser gouda',50,'g'],['Czosnek',2,'ząbki']],
+          [['Indukcja','Penne 9 min'],['TM','Sos serowy 10m / 95°C']],
+          ['Indukcja: Ugotuj penne al dente.','TM: Czosnek 4 s / obr. 7, potem kurczak + śmietanka — 9 min / 95°C / obr. 1 (revers).','TM: Dodaj startą goudę — 2 min / 80°C / obr. 1 (revers). Wymieszaj z makaronem.']),
+        mkR('o26','Wątróbka drobiowa po polsku z cebulą i ziemniakami','obiad',28,['TM','indukcja'],'100°C','obr. 1 rev',[860,54,88,30],
+          [['Wątróbka drobiowa',250,'g'],['Cebula',100,'g'],['Ziemniaki',340,'g'],['Masło',15,'g'],['Jabłko',80,'g']],
+          [['Indukcja','Ziemniaki 18m'],['TM','Wątróbka z cebulą 12m']],
+          ['Indukcja: Ugotuj ziemniaki.','TM: Cebula + jabłko + masło — 4 min / 120°C / obr. 1 (revers).','TM: Dodaj wątróbkę, majeranek i pieprz — 8 min / 100°C / obr. 1 (revers). Soli na koniec!']),
+        mkR('o27','Kurczak miodowo-musztardowy z ryżem','obiad',25,['TM','AF','indukcja'],'95°C','obr. 2',[920,64,116,20],
+          [['Pierś z kurczaka',270,'g'],['Ryż jaśminowy',110,'g'],['Miód',25,'g'],['Musztarda łagodna',20,'g'],['Oliwa',8,'g']],
+          [['Indukcja','Ryż 12 min'],['AF','Kurczak 195°C / 13 min']],
+          ['Wymieszaj miód, musztardę, oliwę i sól. Zamarynuj kurczaka.','Indukcja: Ugotuj ryż jaśminowy.','AF: Piecz kurczaka 195°C / 13 min, podaj z ryżem.']),
+        mkR('o28','Gulasz z indyka z kaszą gryczaną','obiad',32,['TM','indukcja'],'100°C','obr. 1 rev',[890,62,106,22],
+          [['Pierś z indyka',250,'g'],['Kasza gryczana',105,'g'],['Cebula',60,'g'],['Papryka czerwona',100,'g'],['Bulion',220,'ml'],['Śmietanka 18%',40,'ml']],
+          [['Indukcja','Kasza gryczana 13 min'],['TM','Gulasz z indyka 18m']],
+          ['Indukcja: Ugotuj kaszę gryczaną.','TM: Cebula + papryka 5 s / obr. 5, dodaj indyka i bulion — 16 min / 100°C / obr. 1 (revers).','TM: Dodaj śmietankę — 2 min / 90°C / obr. 1 (revers). Podaj na kaszy.']),
+        mkR('o29','Makaron z szynką, groszkiem i sosem śmietanowym','obiad',18,['TM','indukcja'],'95°C','obr. 1 rev',[910,48,108,30],
+          [['Makaron fusilli',125,'g'],['Szynka wieprzowa',140,'g'],['Groszek zielony',80,'g'],['Śmietanka 18%',100,'ml'],['Parmezan',25,'g']],
+          [['Indukcja','Makaron 9 min'],['TM','Sos 7m / 95°C']],
+          ['Indukcja: Ugotuj fusilli al dente.','TM: Szynka, groszek, śmietanka i pieprz — 7 min / 95°C / obr. 1 (revers).','Wymieszaj z makaronem i parmezanem.']),
+        mkR('o30','Stek z polędwicy wołowej z frytkami i masłem czosnkowym','obiad',25,['AF','indukcja'],'—','—',[980,62,84,42],
+          [['Polędwica wołowa',230,'g'],['Ziemniaki',340,'g'],['Masło',20,'g'],['Czosnek',1,'ząbek'],['Oliwa',10,'g']],
+          [['AF','Frytki 200°C / 20 min'],['Indukcja','Stek po 2.5 min na stronę']],
+          ['AF: Ziemniaki w słupki + oliwa + sól — 200°C / 20 min.','Indukcja: Smaż stek po 2.5 min na stronę, na koniec dodaj masło z czosnkiem.','Odłóż stek na 3 min, pokrój i podaj z frytkami.']),
 
-        // --- KOLACJE (4) ---
-        {
-          id: 'k01',
-          name: 'Stripsy z kurczaka z AF z dipem czosnkowo-ziołowym',
-          cat: 'kolacja',
-          timeTag: 'A',
-          min: 18,
-          gear: ['TM', 'AF'],
-          macros: { kcal: 810, p: 64, c: 66, f: 30 },
-          ingredients: [
-            { item: 'Polędwiczki z kurczaka', amount: 260, unit: 'g' },
-            { item: 'Bułka tarta panko lub płatki', amount: 55, unit: 'g' },
-            { item: 'Jajko rozmiar L', amount: 1, unit: 'szt.' },
-            { item: 'Mąka pszenna', amount: 20, unit: 'g' },
-            { item: 'Jogurt grecki', amount: 50, unit: 'g' },
-            { item: 'Majonez', amount: 25, unit: 'g' },
-            { item: 'Czosnek', amount: 1, unit: 'ząbek' }
-          ],
-          steps: [
-            'TM: Jeśli używasz płatków, rozdrobnij je 5 s / obr. 6. Przesyp na talerz.',
-            'TM: Wrzuć czosnek — 4 s / obr. 7. Dodaj jogurt, majonez, sól i pieprz: 15 s / obr. 3,5. Przełóż dip.',
-            'Obtocz kurczaka kolejno w mące, roztrzepanym jajku i panierce.',
-            'AF: Piecz stripsy w Air Fryerze: 195°C / 13–15 min, w połowie obróć na drugą stronę.'
-          ]
-        },
-        {
-          id: 'k02',
-          name: 'Quesadilla z wieprzowiną pulled i serem',
-          cat: 'kolacja',
-          timeTag: 'A',
-          min: 17,
-          gear: ['TM', 'mikrofala', 'AF'],
-          macros: { kcal: 850, p: 54, c: 74, f: 36 },
-          ingredients: [
-            { item: 'Wieprzowina szarpana (gotowa)', amount: 180, unit: 'g' },
-            { item: 'Tortilla pszenna duża', amount: 2, unit: 'szt.' },
-            { item: 'Ser cheddar lub mozzarella', amount: 70, unit: 'g' },
-            { item: 'Sos BBQ łagodny', amount: 25, unit: 'g' },
-            { item: 'Masło', amount: 8, unit: 'g' }
-          ],
-          steps: [
-            'Mikrofala: Wymieszaj wieprzowinę z sosem BBQ i podgrzej: 2 min / 800W (lub w TM: 3 min / 90°C / obr. 1 revers).',
-            'TM: Jeśli ser jest w kawałku, zetrzyj go: 4 s / obr. 6.',
-            'Rozłóż ser i mięso między dwoma tortillami, lekko posmaruj wierzch masłem.',
-            'AF: Opiecz w Air Fryerze: 185°C / 5–6 min, aż ser się rozpuści i brzegi będą chrupiące.'
-          ]
-        },
-        {
-          id: 'k03',
-          name: 'Krem z pieczonych pomidorów z grzankami czosnkowymi',
-          cat: 'kolacja',
-          timeTag: 'A',
-          min: 20,
-          gear: ['TM', 'AF'],
-          macros: { kcal: 640, p: 24, c: 80, f: 22 },
-          ingredients: [
-            { item: 'Pomidory pelati z puszki', amount: 400, unit: 'g' },
-            { item: 'Bulion warzywny/drobiowy', amount: 250, unit: 'ml' },
-            { item: 'Chleb wiejski na grzanki', amount: 110, unit: 'g' },
-            { item: 'Ser żółty', amount: 45, unit: 'g' },
-            { item: 'Czosnek', amount: 1, unit: 'ząbek' },
-            { item: 'Oliwa', amount: 10, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wrzuć czosnek — 4 s / obr. 7, dodaj oliwę: 2 min / 120°C / obr. 1.',
-            'TM: Wlej pomidory i bulion, dopraw solą i bazylią. Gotuj: 14 min / 100°C / obr. 2.',
-            'TM: Zmiksuj zupę na gładki krem: 40 s / obr. 8 (zwiększaj obroty stopniowo).',
-            'AF: Chleb pokrój, posyp serem i opiecz w Air Fryerze: 190°C / 4 min. Podaj z kremem.'
-          ]
-        },
-        {
-          id: 'k04',
-          name: 'Burger z kurczakiem i sosem miodowo-musztardowym',
-          cat: 'kolacja',
-          timeTag: 'A',
-          min: 18,
-          gear: ['TM', 'AF'],
-          macros: { kcal: 820, p: 56, c: 76, f: 30 },
-          ingredients: [
-            { item: 'Pierś z kurczaka (filet)', amount: 220, unit: 'g' },
-            { item: 'Bułka burgerowa maślana', amount: 1, unit: 'szt.' },
-            { item: 'Ser cheddar', amount: 30, unit: 'g' },
-            { item: 'Musztarda łagodna', amount: 15, unit: 'g' },
-            { item: 'Miód', amount: 15, unit: 'g' },
-            { item: 'Majonez', amount: 20, unit: 'g' },
-            { item: 'Sałata i pomidor', amount: 60, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wymieszaj musztardę, miód i majonez na gładki sos: 12 s / obr. 4.',
-            'AF: Filet z kurczaka natrzyj solą i słodką papryką. Piecz w Air Fryerze: 195°C / 13 min.',
-            'AF: Na ostatnie 2 min połóż na kurczaku plaster cheddara i dorzuć przekrojoną bułkę do podpieczenie.',
-            'Złóż burgera: sos na spód i górę bułki, sałata, pomidor oraz ciepły kurczak z serem.'
-          ]
-        },
+        // --- 25 KOLACJI ---
+        mkR('k01','Stripsy z kurczaka z AF z dipem czosnkowym','kolacja',18,['TM','AF'],'—','obr. 3.5',[810,64,66,30],
+          [['Polędwiczki z kurczaka',260,'g'],['Bułka tarta panko',55,'g'],['Jajko L',1,'szt.'],['Mąka pszenna',20,'g'],['Jogurt grecki',50,'g'],['Majonez',25,'g'],['Czosnek',1,'ząbek']],
+          [['TM','Dip czosnkowy 15s'],['AF','Stripsy 195°C / 14 min']],
+          ['TM: Czosnek 4 s / obr. 7, jogurt + majonez + sól — 15 s / obr. 3.5.','Obtocz kurczaka w mące, jajku i panko.','AF: Piecz 195°C / 14 min, w połowie obróć.']),
+        mkR('k02','Quesadilla z wieprzowiną pulled i serem','kolacja',17,['TM','mikrofala','AF'],'—','obr. 6',[850,54,74,36],
+          [['Wieprzowina szarpana',180,'g'],['Tortilla pszenna',2,'szt.'],['Ser cheddar',70,'g'],['Sos BBQ',25,'g'],['Masło',8,'g']],
+          [['Mikrofala','Wieprzowina z BBQ 2 min'],['AF','Quesadilla 185°C / 6 min']],
+          ['Mikrofala: Wymieszaj mięso z BBQ i podgrzej 2 min / 800W.','TM: Zetrzyj cheddar 4 s / obr. 6.','Przełóż między tortille, posmaruj wierzch masłem.','AF: Opiecz 185°C / 6 min.']),
+        mkR('k03','Krem z pomidorów z grzankami serowymi','kolacja',20,['TM','AF'],'100°C','obr. 8',[640,24,80,22],
+          [['Pomidory pelati',400,'g'],['Bulion drobiowy',250,'ml'],['Chleb wiejski',110,'g'],['Ser gouda',45,'g'],['Czosnek',1,'ząbek'],['Oliwa',10,'g']],
+          [['TM','Krem pomidorowy 14m / 100°C'],['AF','Grzanki z serem 190°C / 4 min']],
+          ['TM: Czosnek 4 s / obr. 7, oliwa — 2 min / 120°C / obr. 1.','TM: Pomidory + bulion — 14 min / 100°C / obr. 2.','TM: Zmiksuj 40 s / obr. 8 na gładki krem.','AF: Zapiecz chleb z serem 190°C / 4 min.']),
+        mkR('k04','Burger z kurczakiem i sosem miodowo-musztardowym','kolacja',18,['TM','AF'],'—','obr. 4',[820,56,76,30],
+          [['Pierś z kurczaka',220,'g'],['Bułka burgerowa',1,'szt.'],['Ser cheddar',30,'g'],['Musztarda',15,'g'],['Miód',15,'g'],['Majonez',20,'g'],['Pomidor',60,'g']],
+          [['TM','Sos 12s / obr. 4'],['AF','Filet 195°C / 13m + bułka 2m']],
+          ['TM: Musztarda, miód i majonez — 12 s / obr. 4.','AF: Piecz przyprawionego kurczaka 195°C / 13 min.','Na 2 ostatnie minuty dodaj cheddar i bułkę. Złóż z pomidorem i sosem.']),
+        mkR('k05','Zapiekanka ziemniaczana z kiełbasą i serem','kolacja',30,['TM','piekarnik'],'—','obr. 4',[890,42,76,46],
+          [['Ziemniaki',320,'g'],['Kiełbasa śląska',150,'g'],['Ser gouda',60,'g'],['Śmietana 18%',70,'g'],['Czosnek',1,'ząbek']],
+          [['TM','Sos 15s'],['Piekarnik','Zapieczenie 200°C / 25 min']],
+          ['Pokrój ziemniaki w plastry, kiełbasę w półplasterki.','TM: Śmietana, czosnek, sól i pieprz — 15 s / obr. 4.','Ułóż warstwami, zalej sosem, posyp serem.','Piekarnik: 15 min pod przykryciem + 10 min bez w 200°C.']),
+        mkR('k06','Tosty hawajskie z szynką i żółtym serem','kolacja',10,['AF'],'—','—',[690,38,74,26],
+          [['Chleb tostowy',120,'g'],['Szynka wieprzowa',100,'g'],['Ser gouda',65,'g'],['Masło',10,'g'],['Ketchup',20,'g']],
+          [['AF','Zapiekanie 190°C / 6 min']],
+          ['Posmaruj chleb masłem i ketchupem, ułóż szynkę i ser.','AF: Zapiekaj 190°C / 6 min.']),
+        mkR('k07','Wrap z kurczakiem gyros, serem i sosem','kolacja',16,['TM','AF'],'—','obr. 3.5',[780,54,72,28],
+          [['Pierś z kurczaka',220,'g'],['Tortilla pszenna',2,'szt.'],['Ser cheddar',40,'g'],['Jogurt grecki',50,'g'],['Majonez',15,'g'],['Przyprawa gyros',6,'g']],
+          [['AF','Kurczak gyros 195°C / 12m'],['TM','Sos 12s']],
+          ['AF: Kurczak z przyprawą gyros — 195°C / 12 min.','TM: Jogurt, majonez, czosnek i sól — 12 s / obr. 3.5.','Zawiń kurczaka, ser i sos w tortille, krótko podpiecz.']),
+        mkR('k08','Nuggetsy domowe z AF z ketchupem','kolacja',18,['TM','AF'],'—','obr. 7',[760,58,64,28],
+          [['Pierś z kurczaka',250,'g'],['Płatki kukurydziane',55,'g'],['Jajko L',1,'szt.'],['Ketchup',30,'g']],
+          [['TM','Pokruszenie płatków 4s'],['AF','Nuggetsy 195°C / 13 min']],
+          ['TM: Płatki kukurydziane — 4 s / obr. 5 na kruszonkę.','Obtocz kawałki kurczaka w jajku i płatkach.','AF: Piecz 195°C / 13 min, podaj z ketchupem.']),
+        mkR('k09','Cheeseburger wołowy domowy z bułką','kolacja',18,['AF','indukcja'],'—','—',[840,52,66,38],
+          [['Wołowina mielona',190,'g'],['Bułka burgerowa',1,'szt.'],['Ser cheddar',35,'g'],['Majonez',20,'g'],['Ketchup',15,'g'],['Ogórek konserwowy',30,'g']],
+          [['Indukcja','Kotlet 5 min'],['AF','Bułka 180°C / 2 min']],
+          ['Uformuj płaski kotlet, posól. Indukcja: smaż po 2.5 min na stronę, nałóż cheddar.','AF: Podpiecz bułkę 180°C / 2 min.','Złóż burgera z majonezem, ketchupem i ogórkiem.']),
+        mkR('k10','Zupa serowa z kurczakiem i grzankami','kolacja',22,['TM','AF'],'100°C','obr. 2',[790,52,68,32],
+          [['Pierś z kurczaka',180,'g'],['Serek topiony śmietankowy',100,'g'],['Bulion drobiowy',350,'ml'],['Chleb wiejski',90,'g']],
+          [['TM','Zupa serowa 15m / 100°C'],['AF','Grzanki 190°C / 4 min']],
+          ['TM: Kurczak + bulion — 12 min / 100°C / obr. 1 (revers).','TM: Dodaj serek topiony — 3 min / 90°C / obr. 2.','AF: Grzanki z chleba 190°C / 4 min. Podaj razem.']),
+        mkR('k11','Zapiekanka z makaronu i szynki (Mac & Cheese)','kolacja',22,['TM','indukcja'],'90°C','obr. 2',[860,46,90,34],
+          [['Makaron kolanka',110,'g'],['Ser cheddar',70,'g'],['Mleko 2%',180,'ml'],['Masło',15,'g'],['Mąka pszenna',12,'g'],['Szynka wieprzowa',80,'g']],
+          [['Indukcja','Makaron 8 min'],['TM','Sos serowy 6m / 90°C']],
+          ['Indukcja: Ugotuj makaron i odcedź.','TM: Masło + mąka + mleko — 5 min / 90°C / obr. 3.','TM: Dodaj cheddar i szynkę — 2 min / 80°C / obr. 2 (revers). Wymieszaj z makaronem.']),
+        mkR('k12','Tosty francuskie wytrawne z szynką i serem','kolacja',14,['indukcja'],'—','—',[740,42,66,34],
+          [['Chleb tostowy',110,'g'],['Jajka L',2,'szt.'],['Szynka wieprzowa',80,'g'],['Ser gouda',50,'g'],['Masło',10,'g']],
+          [['Indukcja','Smażenie 6 min']],
+          ['Złóż kanapki z szynką i serem.','Namocz je w roztrzepanych jajkach z solą.','Indukcja: Smaż na maśle po 2.5 min na stronę.']),
+        mkR('k13','Quesadilla z kurczakiem i mozzarellą','kolacja',15,['AF'],'—','—',[790,56,70,30],
+          [['Pierś z kurczaka (pieczona)',190,'g'],['Tortilla pszenna',2,'szt.'],['Mozzarella starta',65,'g'],['Ketchup',20,'g']],
+          [['AF','Zapieczenie 185°C / 6 min']],
+          ['Posmaruj tortillę ketchupem, ułóż kurczaka i mozzarellę, przykryj drugą.','AF: Piecz 185°C / 6 min.']),
+        mkR('k14','Pizza na tortilli z salami i mozzarellą','kolacja',10,['AF'],'—','—',[750,36,68,36],
+          [['Tortilla pszenna',2,'szt.'],['Passata pomidorowa',60,'g'],['Mozzarella starta',80,'g'],['Salami',45,'g']],
+          [['AF','Pieczenie 195°C / 6 min']],
+          ['Posmaruj tortille passatą, posyp oregano, dodaj mozzarellę i salami.','AF: Piecz 195°C / 6 min do rozpuszczenia sera.']),
+        mkR('k15','Zupa pomidorowa z ryżem i kurczakiem','kolacja',22,['TM','indukcja'],'100°C','obr. 1 rev',[720,46,96,16],
+          [['Passata pomidorowa',300,'g'],['Bulion drobiowy',350,'ml'],['Pierś z kurczaka',180,'g'],['Ryż biały',75,'g'],['Śmietanka 18%',40,'ml']],
+          [['Indukcja','Ryż 12 min'],['TM','Zupa 14m / 100°C']],
+          ['Indukcja: Ugotuj ryż.','TM: Bulion + kurczak + passata — 14 min / 100°C / obr. 1 (revers).','Dodaj śmietankę i podaj z ryżem.']),
+        mkR('k16','Twaróg na słono z rzodkiewką, szczypiorkiem i chlebem','kolacja',7,['—'],'—','—',[640,46,68,18],
+          [['Twaróg półtłusty',200,'g'],['Jogurt grecki',80,'g'],['Chleb żytni',120,'g'],['Szczypiorek',10,'g'],['Rzodkiewka',50,'g']],
+          [['—','Bez gotowania — 7 min']],
+          ['Rozgnieć twaróg z jogurtem, posól i popieprz.','Dodaj posiekaną rzodkiewkę i szczypiorek. Podaj z chlebem.']),
+        mkR('k17','Kebab w bułce pita z kurczakiem','kolacja',18,['TM','AF'],'—','obr. 3.5',[810,56,82,26],
+          [['Pierś z kurczaka',220,'g'],['Chlebek pita',1,'szt.'],['Jogurt grecki',60,'g'],['Majonez',15,'g'],['Pomidor',50,'g'],['Ogórek',50,'g']],
+          [['AF','Kurczak 195°C / 13m + pita 2m'],['TM','Sos 12s']],
+          ['AF: Kurczak z przyprawą kebab — 195°C / 13 min. Podpiecz pitę 2 min.','TM: Jogurt + majonez + czosnek — 12 s / obr. 3.5.','Nadziewaj pitę mięsem, warzywami i sosem.']),
+        mkR('k18','Hot-dogi domowe z prażoną cebulką','kolacja',10,['AF'],'—','—',[780,34,76,38],
+          [['Bułki do hot-dogów',2,'szt.'],['Parówki wieprzowe',150,'g'],['Ser cheddar',30,'g'],['Ketchup',20,'g'],['Musztarda',15,'g'],['Cebulka prażona',15,'g']],
+          [['AF','Bułki i parówki 190°C / 5 min']],
+          ['AF: Podpiecz bułki z parówkami i serem — 190°C / 5 min.','Polej ketchupem, musztardą i posyp prażoną cebulką.']),
+        mkR('k19','Skrzydełka z kurczaka BBQ z Air Fryera','kolacja',24,['AF'],'—','—',[840,56,42,48],
+          [['Skrzydełka z kurczaka',380,'g'],['Sos BBQ',45,'g'],['Bułka pszenna',60,'g']],
+          [['AF','Pieczenie 195°C / 22 min']],
+          ['Obtocz skrzydełka w soli, papryce i połowie sosu BBQ.','AF: Piecz 195°C / 22 min, w połowie obróć i posmaruj resztą BBQ.','Podaj z bułką.']),
+        mkR('k20','Ziemniaki faszerowane boczkiem i serem','kolacja',28,['AF','mikrofala'],'—','—',[790,34,80,36],
+          [['Ziemniaki duże',360,'g'],['Boczek wędzony',70,'g'],['Ser cheddar',50,'g'],['Śmietana 18%',40,'g']],
+          [['Mikrofala','Zmiękczanie ziemniaków 7m'],['AF','Zapiekanie 195°C / 10m']],
+          ['Mikrofala: Nakłuj ziemniaki i gotuj 7 min / 800W.','Przekrój, wymieszaj miąższ z boczkiem, śmietaną i połową sera.','AF: Posyp resztą sera i piecz 195°C / 10 min.']),
+        mkR('k21','Gnocchi z kurczakiem i pesto','kolacja',15,['indukcja'],'—','—',[860,54,96,28],
+          [['Gnocchi gotowe',260,'g'],['Pierś z kurczaka',200,'g'],['Pesto bazyliowe',40,'g'],['Parmezan',20,'g']],
+          [['Indukcja','Gnocchi 3m + kurczak 7m']],
+          ['Indukcja: Usmaż pokrojonego kurczaka na małym ogniu (7 min).','Indukcja: Ugotuj gnocchi (2–3 min od wypłynięcia).','Wymieszaj razem z pesto i parmezanem.']),
+        mkR('k22','Sałatka Cezar z kurczakiem i grzankami','kolacja',18,['TM','AF'],'—','obr. 3.5',[740,56,48,34],
+          [['Pierś z kurczaka',230,'g'],['Sałata rzymska',120,'g'],['Chleb tostowy',60,'g'],['Parmezan',30,'g'],['Majonez',25,'g'],['Jogurt grecki',40,'g']],
+          [['AF','Kurczak 195°C / 13m + grzanki 4m'],['TM','Sos 15s']],
+          ['AF: Kurczak 195°C / 13 min; na 4 min dorzuć chleb w kostkę.','TM: Majonez, jogurt, parmezan (połowa) i czosnek — 15 s / obr. 3.5.','Wymieszaj z sałatą, kurczakiem, grzankami i resztą parmezanu.']),
+        mkR('k23','Tortilla z wołowiną, serem i sosem czosnkowym','kolacja',18,['TM','AF'],'100°C','obr. 1 rev',[860,54,72,38],
+          [['Wołowina mielona',190,'g'],['Tortilla pszenna',2,'szt.'],['Ser gouda',50,'g'],['Jogurt grecki',50,'g'],['Czosnek',1,'ząbek']],
+          [['TM','Wołowina 10m / 100°C'],['AF','Opiekanie 185°C / 4m']],
+          ['TM: Wołowina + sól + papryka — 10 min / 100°C / obr. 1 (revers).','Zawiń mięso, ser i jogurt czosnkowy w tortille.','AF: Opiecz 185°C / 4 min.']),
+        mkR('k24','Panini z kurczakiem, mozzarellą i pesto','kolacja',12,['AF'],'—','—',[780,52,70,30],
+          [['Bułka ciabatta / panini',110,'g'],['Pierś z kurczaka (pieczona)',160,'g'],['Mozzarella',60,'g'],['Pesto bazyliowe',25,'g']],
+          [['AF','Zapiekanie 190°C / 6 min']],
+          ['Posmaruj bułkę pesto, włóż kurczaka i mozzarellę.','AF: Zapiekaj 190°C / 6 min.']),
+        mkR('k25','Szybkie parówki z jajecznicą i bułką','kolacja',10,['TM'],'95°C','obr. 1.5 rev',[760,38,54,42],
+          [['Parówki wieprzowe',120,'g'],['Jajka L',3,'szt.'],['Masło',10,'g'],['Bułka pszenna',80,'g']],
+          [['TM','Parówki 2m + jajka 3.5m']],
+          ['TM: Parówki w plastry + masło — 2 min / 100°C / obr. 1 (revers).','TM: Wbij jajka i dopraw — 3.5 min / 95°C / obr. 1.5 (revers). Podaj z bułką.']),
 
-        // --- DESERY / PRZEKĄSKI (5) ---
-        {
-          id: 'd01',
-          name: 'Szybki sernik kubkowy białkowy',
-          cat: 'deser',
-          timeTag: 'A',
-          min: 8,
-          gear: ['TM', 'mikrofala'],
-          macros: { kcal: 450, p: 42, c: 38, f: 14 },
-          ingredients: [
-            { item: 'Twaróg mielony sernikowy', amount: 160, unit: 'g' },
-            { item: 'Jajko rozmiar L', amount: 1, unit: 'szt.' },
-            { item: 'Odżywka białkowa wanilia (WPC)', amount: 30, unit: 'g' },
-            { item: 'Cukier lub erytrytol', amount: 15, unit: 'g' },
-            { item: 'Dżem owocowy (na wierzch)', amount: 20, unit: 'g' }
-          ],
-          steps: [
-            'TM: Włóż twaróg, jajko, odżywkę białkową i słodzik do naczynia.',
-            'TM: Zmiksuj na jednolitą masę sernikową: 20 s / obr. 5.',
-            'Przelej do dużego kubka lub miseczki żaroodpornej.',
-            'Mikrofala: Piecz 2,5–3 min / 800W (środek może być lekko wilgotny). Podaj z dżemem.'
-          ]
-        },
-        {
-          id: 'd02',
-          name: 'Lody bananowo-kakaowe',
-          cat: 'deser',
-          timeTag: 'A',
-          min: 5,
-          gear: ['TM'],
-          macros: { kcal: 420, p: 16, c: 68, f: 10 },
-          ingredients: [
-            { item: 'Banany mrożone (w plastrach)', amount: 250, unit: 'g' },
-            { item: 'Kakao naturalne', amount: 15, unit: 'g' },
-            { item: 'Mleko 2%', amount: 50, unit: 'ml' },
-            { item: 'Odżywka czekoladowa (opcjonalnie)', amount: 15, unit: 'g' }
-          ],
-          steps: [
-            'TM: Włóż zamrożone kawałki bananów, kakao, mleko i odżywkę do naczynia.',
-            'TM: Miksuj pomagając sobie kopystką: 30–40 s / obr. 7.',
-            'Jeśli masa jest zbyt gęsta, dolej 15 ml mleka i powtórz 10 s / obr. 6. Podaj od razu.'
-          ]
-        },
-        {
-          id: 'd03',
-          name: 'Chrupiące placuszki twarogowe z polewą',
-          cat: 'deser',
-          timeTag: 'A',
-          min: 16,
-          gear: ['TM', 'indukcja'],
-          macros: { kcal: 590, p: 38, c: 68, f: 17 },
-          ingredients: [
-            { item: 'Twaróg półtłusty', amount: 160, unit: 'g' },
-            { item: 'Mąka pszenna', amount: 65, unit: 'g' },
-            { item: 'Jajko rozmiar L', amount: 1, unit: 'szt.' },
-            { item: 'Miód lub syrop klonowy', amount: 30, unit: 'g' },
-            { item: 'Olej do smażenia', amount: 8, unit: 'g' }
-          ],
-          steps: [
-            'TM: Włóż twaróg, mąkę, jajko i połowę miodu. Wymieszaj na gęste ciasto: 20 s / obr. 4.',
-            'Indukcja: Rozgrzej patelnię z odrobiną oleju (moc 5–6/9).',
-            'Nakładaj łyżką małe placuszki i smaż po ok. 2,5–3 min z każdej strony na złoty kolor.',
-            'Polej resztą miodu i podawaj ciepłe.'
-          ]
-        },
-        {
-          id: 'd04',
-          name: 'Shake masowy banan-masło orzechowe-owsiane',
-          cat: 'deser',
-          timeTag: 'A',
-          min: 5,
-          gear: ['TM'],
-          macros: { kcal: 680, p: 38, c: 82, f: 22 },
-          ingredients: [
-            { item: 'Mleko 2%', amount: 350, unit: 'ml' },
-            { item: 'Płatki owsiane górskie', amount: 60, unit: 'g' },
-            { item: 'Banan dojrzały', amount: 120, unit: 'g' },
-            { item: 'Masło orzechowe 100%', amount: 25, unit: 'g' },
-            { item: 'Odżywka białkowa (WPC)', amount: 25, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wsyp suche płatki owsiane do naczynia i zmiel na mąkę: 10 s / obr. 9.',
-            'TM: Wlej mleko, wrzuć banana, masło orzechowe i odżywkę białkową.',
-            'TM: Zblenduj na gładki, kremowy szejk: 25 s / obr. 8. Wypij schłodzony.'
-          ]
-        },
-        {
-          id: 'd05',
-          name: 'Budyń waniliowy białkowy z owocami',
-          cat: 'deser',
-          timeTag: 'A',
-          min: 8,
-          gear: ['TM'],
-          macros: { kcal: 530, p: 32, c: 80, f: 9 },
-          ingredients: [
-            { item: 'Mleko 2%', amount: 300, unit: 'ml' },
-            { item: 'Budyń waniliowy (proszek)', amount: 40, unit: 'g' },
-            { item: 'Odżywka waniliowa (WPC)', amount: 20, unit: 'g' },
-            { item: 'Cukier', amount: 15, unit: 'g' },
-            { item: 'Maliny lub borówki', amount: 80, unit: 'g' }
-          ],
-          steps: [
-            'TM: Wlej mleko, wsyp proszek budyniowy i cukier. Gotuj: 6 min / 90°C / obr. 3.',
-            'TM: Gdy przestygnie przez 1 min, wsyp odżywkę białkową i wymieszaj: 15 s / obr. 3.',
-            'Przelej do miseczki i udekoruj świeżymi owocami.'
-          ]
-        }
+        // --- 20 DESERÓW / PRZEKĄSEK ---
+        mkR('d01','Szybki sernik kubkowy białkowy','deser',8,['TM','mikrofala'],'—','obr. 5',[450,42,38,14],
+          [['Twaróg mielony',160,'g'],['Jajko L',1,'szt.'],['Odżywka WPC',30,'g'],['Dżem truskawkowy',20,'g']],
+          [['TM','Masa 20s'],['Mikrofala','Pieczenie 2.5–3 min']],
+          ['TM: Twaróg, jajko i WPC — 20 s / obr. 5.','Przelej do kubka. Mikrofala: 2.5–3 min / 800W. Podaj z dżemem.']),
+        mkR('d02','Lody bananowo-kakaowe','deser',5,['TM'],'—','obr. 7',[420,16,68,10],
+          [['Banany mrożone',250,'g'],['Kakao naturalne',15,'g'],['Mleko 2%',50,'ml'],['Odżywka WPC',15,'g']],
+          [['TM','Miksowanie 35s / obr. 7']],
+          ['TM: Włóż zamrożone banany, kakao, mleko i WPC.','TM: Miksuj z kopystką 30–40 s / obr. 7. Podaj od razu.']),
+        mkR('d03','Placuszki twarogowe z miodem','deser',16,['TM','indukcja'],'—','obr. 4',[590,38,68,17],
+          [['Twaróg półtłusty',160,'g'],['Mąka pszenna',65,'g'],['Jajko L',1,'szt.'],['Miód',30,'g'],['Olej',8,'g']],
+          [['TM','Ciasto 20s'],['Indukcja','Smażenie 6 min']],
+          ['TM: Twaróg, mąka, jajko i połowa miodu — 20 s / obr. 4.','Indukcja: Smaż placuszki po 2.5 min na stronę, polej resztą miodu.']),
+        mkR('d04','Shake masowy banan-masło orzechowe-owsiane','deser',5,['TM'],'—','obr. 8',[680,38,82,22],
+          [['Mleko 2%',350,'ml'],['Płatki owsiane',60,'g'],['Banan',120,'g'],['Masło orzechowe',25,'g'],['Odżywka WPC',25,'g']],
+          [['TM','Mielenie 10s + blend 25s']],
+          ['TM: Suche płatki zmiel 10 s / obr. 9.','TM: Dodaj mleko, banana, masło orzechowe i WPC — 25 s / obr. 8.']),
+        mkR('d05','Budyń waniliowy białkowy z malinami','deser',8,['TM'],'90°C','obr. 3',[530,32,80,9],
+          [['Mleko 2%',300,'ml'],['Budyń waniliowy',40,'g'],['Odżywka WPC',20,'g'],['Maliny',80,'g']],
+          [['TM','Gotowanie budyniu 6m / 90°C']],
+          ['TM: Mleko + proszek budyniowy — 6 min / 90°C / obr. 3.','Po lekkim przestudzeniu wmieszaj WPC 15 s / obr. 3. Podaj z malinami.']),
+        mkR('d06','Krem czekoladowy z banana i WPC','deser',4,['TM'],'—','obr. 6',[440,30,54,12],
+          [['Skyr naturalny',180,'g'],['Odżywka WPC',25,'g'],['Kakao',12,'g'],['Banan',100,'g']],
+          [['TM','Miksowanie 20s']],
+          ['TM: Zmiksuj wszystkie składniki 20 s / obr. 6 na gęsty krem.']),
+        mkR('d07','Deser tiramisu fit na biszkoptach','deser',10,['TM'],'—','obr. 4',[560,36,68,16],
+          [['Skyr naturalny',200,'g'],['Biszkopty',60,'g'],['Odżywka WPC',25,'g'],['Kawa espresso',50,'ml'],['Kakao',8,'g']],
+          [['TM','Krem 20s / obr. 4']],
+          ['TM: Skyr + WPC — 20 s / obr. 4.','Nasącz biszkopty kawą, ułóż warstwami z kremem i posyp kakao.']),
+        mkR('d08','Koktajl truskawkowy na mleku z WPC','deser',4,['TM'],'—','obr. 8',[460,36,56,10],
+          [['Mleko 2%',300,'ml'],['Truskawki mrożone',180,'g'],['Odżywka WPC',30,'g'],['Miód',15,'g']],
+          [['TM','Blendowanie 25s']],
+          ['TM: Zmiksuj mleko, truskawki, WPC i miód — 25 s / obr. 8.']),
+        mkR('d09','Serniczki na zimno ze skyru i dżemu','deser',6,['TM'],'—','obr. 5',[480,44,46,12],
+          [['Skyr naturalny',250,'g'],['Twaróg półtłusty',120,'g'],['Dżem wiśniowy',35,'g'],['Odżywka WPC',15,'g']],
+          [['TM','Krem 20s']],
+          ['TM: Zmiksuj skyr, twaróg i WPC — 20 s / obr. 5. Nałóż dżem na wierzch.']),
+        mkR('d10','Muffinki bananowe białkowe z AF','deser',16,['TM','AF'],'—','obr. 5',[580,32,74,16],
+          [['Banan',120,'g'],['Mąka pszenna',65,'g'],['Odżywka WPC',25,'g'],['Jajko L',1,'szt.'],['Olej',8,'g']],
+          [['TM','Ciasto 20s'],['AF','Pieczenie 175°C / 12m']],
+          ['TM: Zmiksuj wszystkie składniki 20 s / obr. 5.','Przelej do foremek i piecz w AF 175°C / 12 min.']),
+        mkR('d11','Pudding czekoladowy proteinowy','deser',8,['TM'],'90°C','obr. 3',[510,34,68,12],
+          [['Mleko 2%',300,'ml'],['Budyń czekoladowy',40,'g'],['Odżywka WPC',25,'g'],['Banan',80,'g']],
+          [['TM','Gotowanie 6m / 90°C']],
+          ['TM: Mleko + budyń — 6 min / 90°C / obr. 3.','Dodaj WPC, wymieszaj 15 s / obr. 3 i podaj z bananem.']),
+        mkR('d12','Jogurt grecki z masłem orzechowym i miodem','deser',3,['—'],'—','—',[540,26,48,28],
+          [['Jogurt grecki',220,'g'],['Masło orzechowe',25,'g'],['Miód',20,'g'],['Banan',100,'g']],
+          [['—','Bez gotowania — 3 min']],
+          ['Przełóż jogurt do miski, dodaj pokrojonego banana, masło orzechowe i miód.']),
+        mkR('d13','Kanapka na słodko: masło orzechowe + banan','deser',4,['—'],'—','—',[590,20,76,22],
+          [['Chleb tostowy',100,'g'],['Masło orzechowe',30,'g'],['Banan',120,'g'],['Miód',15,'g']],
+          [['—','Bez gotowania — 4 min']],
+          ['Posmaruj chleb masłem orzechowym, ułóż plastry banana i polej miodem.']),
+        mkR('d14','Bananowa owsianka kubkowa z mikrofali','deser',5,['mikrofala'],'—','—',[520,28,74,12],
+          [['Płatki owsiane',65,'g'],['Mleko 2%',220,'ml'],['Odżywka WPC',20,'g'],['Banan',80,'g']],
+          [['Mikrofala','Gotowanie 2.5 min']],
+          ['Wymieszaj płatki z mlekiem w dużym kubku. Mikrofala: 2.5 min / 800W.','Wmieszaj WPC i dodaj banana.']),
+        mkR('d15','Shake waniliowy po treningu','deser',3,['TM'],'—','obr. 8',[540,38,76,8],
+          [['Mleko 2%',350,'ml'],['Odżywka WPC',35,'g'],['Banan',140,'g'],['Miód',15,'g']],
+          [['TM','Blendowanie 20s']],
+          ['TM: Zmiksuj wszystko 20 s / obr. 8 do spienionej konsystencji.']),
+        mkR('d16','Słodki omlet biszkoptowy z dżemem','deser',12,['TM','indukcja'],'—','obr. 5',[610,36,72,18],
+          [['Jajka L',2,'szt.'],['Mąka pszenna',65,'g'],['Odżywka WPC',20,'g'],['Mleko 2%',80,'ml'],['Dżem',30,'g']],
+          [['TM','Ciasto 20s'],['Indukcja','Smażenie pod przykryciem 6m']],
+          ['TM: Zmiksuj jajka, mąkę, WPC i mleko — 20 s / obr. 5.','Indukcja: Wlej na patelnię, smaż pod przykryciem 4 min, obróć na 2 min. Podaj z dżemem.']),
+        mkR('d17','Krakersy z masłem orzechowym i bananem','deser',4,['—'],'—','—',[510,16,64,22],
+          [['Krakersy',65,'g'],['Masło orzechowe',30,'g'],['Banan',100,'g']],
+          [['—','Bez gotowania — 4 min']],
+          ['Posmaruj krakersy masłem orzechowym i ułóż plasterki banana.']),
+        mkR('d18','Twaróg z kakao, miodem i orzechami','deser',5,['TM'],'—','obr. 4',[500,40,42,18],
+          [['Twaróg półtłusty',200,'g'],['Kakao naturalne',15,'g'],['Miód',25,'g'],['Mleko 2%',50,'ml']],
+          [['TM','Krem 25s / obr. 4']],
+          ['TM: Zmiksuj twaróg, kakao, miód i mleko na gładki krem czekoladowy.']),
+        mkR('d19','Deser mleczny z ryżu i dżemu','deser',20,['TM'],'95°C','obr. 1 rev',[580,22,100,10],
+          [['Ryż biały',80,'g'],['Mleko 2%',280,'ml'],['Odżywka WPC',15,'g'],['Dżem truskawkowy',35,'g']],
+          [['TM','Gotowanie 18m / 95°C']],
+          ['TM: Mleko + ryż — 18 min / 95°C / obr. 1 (revers).','Wmieszaj WPC i podaj z dżemem na wierzchu.']),
+        mkR('d20','Lody waniliowe proteinowe z mrożonego banana','deser',5,['TM'],'—','obr. 7',[430,28,60,8],
+          [['Banany mrożone',220,'g'],['Odżywka WPC waniliowa',30,'g'],['Mleko 2%',60,'ml']],
+          [['TM','Miksowanie 35s / obr. 7']],
+          ['TM: Włóż banany, WPC i mleko — miksuj z kopystką 35 s / obr. 7.'])
+      ];
+
+      var TOPUP_BOOSTERS = [
+        { id: 'b_wpc', name: 'Koktajl białkowy WPC (35 g + woda)', kcal: 140, p: 28, c: 3, f: 2 },
+        { id: 'b_twar', name: 'Twaróg półtłusty 120 g + miód 15 g', kcal: 210, p: 22, c: 17, f: 5 },
+        { id: 'b_ryz', name: 'Ryż jaśminowy (60 g suchy / ~180 g ugot.)', kcal: 210, p: 4, c: 47, f: 0 },
+        { id: 'b_kajz', name: 'Bułka kajzerka + dżem 20 g', kcal: 215, p: 6, c: 45, f: 1 },
+        { id: 'b_ban', name: 'Duży banan (130 g)', kcal: 115, p: 1, c: 29, f: 0 },
+        { id: 'b_oliw', name: 'Oliwa z oliwek (1 łyżka / 10 g)', kcal: 90, p: 0, c: 0, f: 10 },
+        { id: 'b_pb', name: 'Masło orzechowe 100% (20 g)', kcal: 120, p: 5, c: 3, f: 10 }
       ];
 
       // ============================================================
       // 3. STATE & SAFE LOCALSTORAGE
       // ============================================================
-      var STORAGE_KEY = 'thermocore_os_v3';
+      var STORAGE_KEY = 'thermocore_apple_100_v6';
       var DEFAULT_STATE = {
         tab: 'day',
-        theme: 'light',
+        theme: 'dark',
         targets: { kcal: 3300, p: 185, c: 410, f: 100 },
         daySlots: {
           sniadanie: { id: 's01', mult: 1.0, locked: false },
@@ -1274,431 +941,330 @@
         favorites: ['s01', 'o01', 'k01', 'd01'],
         shopping: [],
         history: [],
-        filters: { q: '', cat: 'all', time: 'all', gear: 'all', onlyFav: false }
+        filters: { q: '', fridge: '', cat: 'all', time: 'all', gear: 'all', onlyFav: false }
       };
 
-      function clone(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
+      function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-      function safeLoad() {
+      function loadState() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) return clone(DEFAULT_STATE);
           var parsed = JSON.parse(raw);
           var merged = clone(DEFAULT_STATE);
           Object.keys(merged).forEach(function (k) {
-            if (parsed[k] !== undefined && parsed[k] !== null) {
-              merged[k] = parsed[k];
-            }
+            if (parsed[k] !== undefined && parsed[k] !== null) merged[k] = parsed[k];
           });
           return merged;
-        } catch (err) {
-          return clone(DEFAULT_STATE);
-        }
+        } catch (e) { return clone(DEFAULT_STATE); }
       }
 
-      var state = safeLoad();
-      var timerState = { id: null, sec: 180, running: false };
+      var state = loadState();
+      var cookState = { recipeId: null, mult: 1, stepIdx: 0, sec: 180, running: false, timerId: null, wakeLock: null };
 
-      function safeSave() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Ignorujemy błąd zapisu w trybie prywatnym / file://
-        }
-        updateHeaderAndNav();
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        updateChrome();
       }
-
-      function allRecipes() {
-        var custom = Array.isArray(state.customRecipes) ? state.customRecipes : [];
-        return custom.concat(BASE_RECIPES);
-      }
-
+      function allRecipes() { return (state.customRecipes || []).concat(BASE_RECIPES); }
       function findRecipe(id) {
         var list = allRecipes();
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].id === id) return list[i];
-        }
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
         return BASE_RECIPES[0];
       }
-
       function toast(msg) {
-        var el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(window._tcToast);
-        window._tcToast = setTimeout(function () {
-          el.classList.add('hidden');
-        }, 2200);
+        var el = document.getElementById('toast'); if (!el) return;
+        el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(window._tTimer);
+        window._tTimer = setTimeout(function () { el.classList.add('hidden'); }, 2200);
+      }
+
+      function playBeep() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+          var ctx = new Ctx();
+          [0, 0.22].forEach(function (delay) {
+            var osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.16);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.18);
+          });
+        } catch (e) {}
+        if (navigator.vibrate) try { navigator.vibrate([180, 100, 180]); } catch (e) {}
+      }
+
+      // ============================================================
+      // 4. MACRO CALCULATIONS & WEIGHTED OPTIMIZER
+      // ============================================================
+      function calcTotals() {
+        var kcal = 0, p = 0, c = 0, f = 0;
+        ['sniadanie', 'obiad', 'kolacja', 'deser'].forEach(function (sl) {
+          var s = state.daySlots[sl], r = findRecipe(s.id), m = Number(s.mult) || 1;
+          kcal += r.macros.kcal * m; p += r.macros.p * m; c += r.macros.c * m; f += r.macros.f * m;
+        });
+        (state.quickEntries || []).forEach(function (q) {
+          kcal += Number(q.kcal) || 0; p += Number(q.p) || 0; c += Number(q.c) || 0; f += Number(q.f) || 0;
+        });
+        return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f) };
       }
 
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
         var btn = document.getElementById('theme-btn');
-        if (btn) {
-          btn.innerHTML = state.theme === 'dark'
-            ? icon('sun', 12) + '<span>Jasny</span>'
-            : icon('moon', 12) + '<span>OLED</span>';
-        }
+        if (btn) btn.innerHTML = icon(state.theme === 'dark' ? 'sun' : 'moon', 17);
       }
 
       window.toggleTheme = function () {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        applyTheme();
-        safeSave();
+        applyTheme(); saveState();
       };
 
-      // ============================================================
-      // 4. NAV & HEADER
-      // ============================================================
-      function updateHeaderAndNav() {
-        var ht = document.getElementById('header-target');
-        if (ht) ht.textContent = state.targets.kcal + ' kcal';
+      function updateChrome() {
+        var tot = calcTotals();
+        var sm = document.getElementById('sticky-macro');
+        if (sm) sm.textContent = tot.kcal + ' / ' + state.targets.kcal + ' kcal · B ' + tot.p + ' · W ' + tot.c + ' · T ' + tot.f;
 
-        var unchecked = (state.shopping || []).filter(function (x) { return !x.checked; }).length;
-        var navEl = document.getElementById('bottom-nav');
-        if (!navEl) return;
-
+        var unread = (state.shopping || []).filter(function (x) { return !x.checked; }).length;
+        var bar = document.getElementById('tab-bar'); if (!bar) return;
         var tabs = [
           { id: 'day', label: 'Dzień', ico: 'day' },
           { id: 'base', label: 'Baza', ico: 'base' },
-          { id: 'shopping', label: 'Zakupy', ico: 'shop', badge: unchecked },
-          { id: 'history', label: 'Historia', ico: 'hist' },
+          { id: 'shopping', label: 'Zakupy', ico: 'shop', badge: unread },
+          { id: 'fav', label: 'Ulubione', ico: 'fav' },
           { id: 'profile', label: 'Profil', ico: 'prof' }
         ];
-
-        navEl.innerHTML = tabs.map(function (t) {
-          var cls = 'nav-btn' + (state.tab === t.id ? ' active' : '');
-          var badge = t.badge > 0 ? '<span class="nav-dot tabnum">' + t.badge + '</span>' : '';
-          return '<button type="button" class="' + cls + '" onclick="switchTab(\'' + t.id + '\')">' +
-            icon(t.ico, 16) + '<span>' + t.label + '</span>' + badge + '</button>';
+        bar.innerHTML = tabs.map(function (t) {
+          var badge = t.badge > 0 ? '<span class="tab-badge tabnum">' + t.badge + '</span>' : '';
+          return '<button type="button" class="tab-btn' + (state.tab === t.id ? ' active' : '') + '" onclick="switchTab(\'' + t.id + '\')">' +
+            icon(t.ico, 20) + '<span>' + t.label + '</span>' + badge + '</button>';
         }).join('');
       }
 
       window.switchTab = function (tab) {
-        state.tab = tab;
-        safeSave();
-        render();
-        window.scrollTo(0, 0);
+        state.tab = tab; saveState(); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
-
-      // ============================================================
-      // 5. MACRO OPTIMIZER
-      // ============================================================
-      function calcDayTotals() {
-        var kcal = 0, p = 0, c = 0, f = 0;
-        var slots = ['sniadanie', 'obiad', 'kolacja', 'deser'];
-        for (var i = 0; i < slots.length; i++) {
-          var sl = state.daySlots[slots[i]];
-          var r = findRecipe(sl.id);
-          var m = Number(sl.mult) || 1;
-          kcal += r.macros.kcal * m;
-          p += r.macros.p * m;
-          c += r.macros.c * m;
-          f += r.macros.f * m;
-        }
-        (state.quickEntries || []).forEach(function (q) {
-          kcal += Number(q.kcal) || 0;
-          p += Number(q.p) || 0;
-          c += Number(q.c) || 0;
-          f += Number(q.f) || 0;
-        });
-        return { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f) };
-      }
 
       window.smartOptimizeDay = function () {
         var slots = ['sniadanie', 'obiad', 'kolacja', 'deser'];
-        var poolAll = allRecipes();
-        var t = state.targets;
-        var mults = [0.75, 1.0, 1.25, 1.5, 1.75];
-        var best = null;
-        var bestScore = Infinity;
+        var pool = allRecipes(), t = state.targets;
+        var mults = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+        var best = null, bestScore = Infinity;
 
-        for (var i = 0; i < 1200; i++) {
-          var cand = {};
-          var kcal = 0, p = 0, c = 0, f = 0;
+        for (var i = 0; i < 2000; i++) {
+          var cand = {}, kcal = 0, p = 0, c = 0, f = 0;
           (state.quickEntries || []).forEach(function (q) {
-            kcal += Number(q.kcal) || 0;
-            p += Number(q.p) || 0;
-            c += Number(q.c) || 0;
-            f += Number(q.f) || 0;
+            kcal += Number(q.kcal) || 0; p += Number(q.p) || 0; c += Number(q.c) || 0; f += Number(q.f) || 0;
           });
-
           for (var j = 0; j < slots.length; j++) {
-            var slName = slots[j];
-            var cur = state.daySlots[slName];
+            var sl = slots[j], cur = state.daySlots[sl];
             if (cur.locked) {
               var rc = findRecipe(cur.id);
-              cand[slName] = { id: rc.id, mult: cur.mult, locked: true };
-              kcal += rc.macros.kcal * cur.mult;
-              p += rc.macros.p * cur.mult;
-              c += rc.macros.c * cur.mult;
-              f += rc.macros.f * cur.mult;
+              cand[sl] = { id: rc.id, mult: cur.mult, locked: true };
+              kcal += rc.macros.kcal * cur.mult; p += rc.macros.p * cur.mult; c += rc.macros.c * cur.mult; f += rc.macros.f * cur.mult;
             } else {
-              var catPool = poolAll.filter(function (x) { return x.cat === slName; });
+              var catPool = pool.filter(function (x) { return x.cat === sl; });
               var r = catPool[Math.floor(Math.random() * catPool.length)];
               var m = mults[Math.floor(Math.random() * mults.length)];
-              cand[slName] = { id: r.id, mult: m, locked: false };
-              kcal += r.macros.kcal * m;
-              p += r.macros.p * m;
-              c += r.macros.c * m;
-              f += r.macros.f * m;
+              cand[sl] = { id: r.id, mult: m, locked: false };
+              kcal += r.macros.kcal * m; p += r.macros.p * m; c += r.macros.c * m; f += r.macros.f * m;
             }
           }
-
           var eK = Math.abs(kcal - t.kcal) / Math.max(t.kcal, 1);
           var eP = Math.abs(p - t.p) / Math.max(t.p, 1);
           var eC = Math.abs(c - t.c) / Math.max(t.c, 1);
           var eF = Math.abs(f - t.f) / Math.max(t.f, 1);
-          var score = eK * 3.5 + eP * 2.5 + eC * 1.5 + eF * 1.5;
-          if (score < bestScore) {
-            bestScore = score;
-            best = cand;
-          }
+          var score = eK * 3.5 + eP * 4.2 + eC * 1.8 + eF * 2.5 + (f > t.f * 1.1 ? 1.5 : 0);
+          if (score < bestScore) { bestScore = score; best = cand; }
         }
-
-        if (best) {
-          state.daySlots = best;
-          safeSave();
-          render();
-          toast('Dzień dobrany pod makro');
-        }
-      };
-
-      window.swapSlot = function (slot) {
-        var curId = state.daySlots[slot].id;
-        var pool = allRecipes().filter(function (r) { return r.cat === slot && r.id !== curId; });
-        if (!pool.length) return;
-        var next = pool[Math.floor(Math.random() * pool.length)];
-        state.daySlots[slot].id = next.id;
-        safeSave();
-        render();
-        toast('Zamieniono: ' + next.name);
-      };
-
-      window.toggleLock = function (slot) {
-        state.daySlots[slot].locked = !state.daySlots[slot].locked;
-        safeSave();
-        render();
-      };
-
-      window.setMult = function (slot, val) {
-        state.daySlots[slot].mult = Number(val) || 1;
-        safeSave();
-        render();
+        if (best) { state.daySlots = best; saveState(); render(); toast('Zoptymalizowano dzień (baza ' + pool.length + ')'); }
       };
 
       // ============================================================
-      // 6. RENDER VIEWS
+      // 5. SHOPPING AGGREGATION
+      // ============================================================
+      window.aggregateShopping = function () {
+        var map = {};
+        ['sniadanie', 'obiad', 'kolacja', 'deser'].forEach(function (sl) {
+          var s = state.daySlots[sl], r = findRecipe(s.id), m = Number(s.mult) || 1;
+          r.ingredients.forEach(function (ingItem) {
+            var key = ingItem.item.trim().toLowerCase() + '__' + ingItem.unit.trim().toLowerCase();
+            if (!map[key]) map[key] = { id: Date.now() + Math.random(), item: ingItem.item, amount: 0, unit: ingItem.unit, zone: ingItem.zone || classifyZone(ingItem.item), checked: false };
+            map[key].amount += Number(ingItem.amount) * m;
+          });
+        });
+        state.shopping = Object.keys(map).map(function (k) {
+          var x = map[k];
+          return { id: x.id, item: x.item, qty: (Math.round(x.amount * 10) / 10) + ' ' + x.unit, zone: x.zone, checked: false };
+        });
+        saveState(); toast('Lista zakupów zaktualizowana');
+      };
+
+      window.mealPrep2Days = function (slot) {
+        var cur = Number(state.daySlots[slot].mult) || 1;
+        state.daySlots[slot].mult = Math.min(3, Math.round(cur * 2 * 4) / 4);
+        state.daySlots[slot].locked = true;
+        saveState(); window.aggregateShopping(); render(); toast('Meal-Prep 2 dni: podwojono i dodano do zakupów');
+      };
+
+      // ============================================================
+      // 6. VIEWS RENDERING
       // ============================================================
       function render() {
-        applyTheme();
-        updateHeaderAndNav();
-        var main = document.getElementById('app-main');
-        if (!main) return;
-
+        applyTheme(); updateChrome();
+        var main = document.getElementById('app-main'); if (!main) return;
         if (state.tab === 'day') renderDay(main);
         else if (state.tab === 'base') renderBase(main);
         else if (state.tab === 'shopping') renderShopping(main);
-        else if (state.tab === 'history') renderHistory(main);
+        else if (state.tab === 'fav') renderFav(main);
         else if (state.tab === 'profile') renderProfile(main);
       }
 
-      function renderMacroCard(label, val, target, unit, color) {
+      function macroTile(label, val, target, unit, color) {
         var pct = Math.min(100, Math.round((val / Math.max(target, 1)) * 100));
-        var diff = val - target;
-        var diffTxt = (diff >= 0 ? '+' : '') + diff + unit;
-        var ok = Math.abs(diff) <= target * 0.08;
-        return '<div class="card" style="padding:10px 12px;">' +
-          '<div class="row-between text-10 mono muted" style="text-transform:uppercase;gap:4px;">' +
-            '<span>' + label + '</span>' +
-            '<span class="tabnum ' + (ok ? 'text-green' : '') + '" style="font-weight:700;">' + diffTxt + '</span>' +
-          '</div>' +
-          '<div class="row-between tabnum" style="margin-top:4px;align-items:baseline;">' +
-            '<span style="font-size:20px;font-weight:700;">' + val + '</span>' +
-            '<span class="text-11 muted">/ ' + target + unit + '</span>' +
-          '</div>' +
+        var diff = val - target, ok = Math.abs(diff) <= target * 0.08;
+        return '<div class="card" style="padding:14px;">' +
+          '<div class="row-between text-xs"><span class="muted" style="font-weight:600;">' + label + '</span>' +
+          '<span class="tabnum ' + (ok ? 'text-green' : 'muted') + '" style="font-weight:700;">' + (diff >= 0 ? '+' : '') + diff + unit + '</span></div>' +
+          '<div class="row-between tabnum" style="margin-top:6px;align-items:baseline;">' +
+          '<span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;">' + val + '</span>' +
+          '<span class="text-xs muted">/ ' + target + unit + '</span></div>' +
           '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
         '</div>';
       }
 
       function renderDay(el) {
-        var tot = calcDayTotals();
-        var t = state.targets;
-        var names = { sniadanie: 'Śniadanie', obiad: 'Obiad', kolacja: 'Kolacja', deser: 'Deser / Przekąska' };
+        var tot = calcTotals(), t = state.targets;
+        var labels = { sniadanie: 'Śniadanie', obiad: 'Obiad', kolacja: 'Kolacja', deser: 'Deser / Przekąska' };
 
-        var slotsHtml = ['sniadanie', 'obiad', 'kolacja', 'deser'].map(function (sl) {
-          var s = state.daySlots[sl];
-          var r = findRecipe(s.id);
-          var m = Number(s.mult) || 1;
-          return '<article class="card' + (s.locked ? ' locked' : '') + '" style="display:flex;flex-direction:column;justify-content:space-between;">' +
+        var cards = ['sniadanie', 'obiad', 'kolacja', 'deser'].map(function (sl, i) {
+          var s = state.daySlots[sl], r = findRecipe(s.id), m = Number(s.mult) || 1;
+          return '<article class="card anim-in' + (s.locked ? ' locked' : '') + '" style="animation-delay:' + (i * 0.05) + 's;display:flex;flex-direction:column;justify-content:space-between;">' +
             '<div>' +
-              '<div class="card-head">' +
-                '<div class="row-wrap">' +
-                  '<span class="text-10 mono ' + (s.locked ? 'text-green' : 'muted') + '" style="font-weight:700;text-transform:uppercase;">' + names[sl] + '</span>' +
-                  '<span class="tag mono">' + esc(r.timeTag) + ' · ' + r.min + 'm</span>' +
-                '</div>' +
-                '<div class="row-wrap" style="gap:4px;">' +
-                  '<button type="button" class="btn btn-icon" title="Zamień posiłek" onclick="swapSlot(\'' + sl + '\')">' + icon('swap', 13) + '</button>' +
-                  '<button type="button" class="btn btn-icon' + (s.locked ? ' btn-active' : '') + '" title="Zablokuj" onclick="toggleLock(\'' + sl + '\')">' + icon(s.locked ? 'lock' : 'unlock', 13) + '</button>' +
+              '<div class="row-between" style="margin-bottom:8px;">' +
+                '<span class="meta-line' + (s.locked ? ' text-green' : '') + '">' + labels[sl] + ' · ' + r.min + ' min</span>' +
+                '<div class="row-wrap" style="gap:6px;">' +
+                  '<button class="btn btn-icon" type="button" title="Zamień" onclick="swapSlot(\'' + sl + '\')">' + icon('swap', 15) + '</button>' +
+                  '<button class="btn btn-icon' + (s.locked ? ' btn-active' : '') + '" type="button" title="Zablokuj" onclick="toggleLock(\'' + sl + '\')">' + icon(s.locked ? 'lock' : 'unlock', 15) + '</button>' +
                 '</div>' +
               '</div>' +
               '<h3 class="h3">' + esc(r.name) + '</h3>' +
-              '<div class="text-xs mono tabnum muted" style="margin-top:6px;">' +
-                Math.round(r.macros.kcal * m) + ' kcal · B ' + Math.round(r.macros.p * m) + 'g · W ' + Math.round(r.macros.c * m) + 'g · T ' + Math.round(r.macros.f * m) + 'g' +
+              '<div class="text-sm tabnum muted" style="margin-top:6px;">' +
+                '<strong style="color:var(--ink);">' + Math.round(r.macros.kcal * m) + ' kcal</strong> · B ' + Math.round(r.macros.p * m) + 'g · W ' + Math.round(r.macros.c * m) + 'g · T ' + Math.round(r.macros.f * m) + 'g' +
               '</div>' +
-              '<div class="text-11 mono muted" style="margin-top:4px;">Sprzęt: ' + esc(r.gear.join(' + ')) + '</div>' +
+              '<div class="text-xs muted" style="margin-top:4px;">' + esc(r.gear.join(' + ')) + '</div>' +
             '</div>' +
-            '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
-              '<div style="display:flex;align-items:center;gap:8px;flex:1;min-width:150px;">' +
-                '<span class="text-10 mono muted">PORCJA</span>' +
-                '<input type="range" min="0.5" max="2.5" step="0.25" value="' + m + '" onchange="setMult(\'' + sl + '\', this.value)" />' +
-                '<span class="text-xs mono tabnum" style="font-weight:700;min-width:34px;text-align:right;">' + m + '×</span>' +
+            '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);" class="stack-xs">' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<span class="text-xs muted" style="font-weight:600;">Porcja</span>' +
+                '<input type="range" min="0.5" max="3" step="0.25" value="' + m + '" onchange="setMult(\'' + sl + '\', this.value)" />' +
+                '<span class="text-sm tabnum" style="font-weight:700;min-width:38px;text-align:right;">' + m + '×</span>' +
               '</div>' +
-              '<button type="button" class="btn btn-dark btn-sm mono" onclick="openCookModal(\'' + esc(r.id) + '\', ' + m + ')">Gotuj</button>' +
+              '<div class="row-wrap" style="padding-top:4px;">' +
+                '<button class="btn btn-primary btn-sm" type="button" style="flex:1;" onclick="openCookModal(\'' + esc(r.id) + '\', ' + m + ')">' + icon('cook', 14) + ' Gotuj</button>' +
+                '<button class="btn btn-sm" type="button" onclick="mealPrep2Days(\'' + sl + '\')">Meal-Prep 2 dni</button>' +
+              '</div>' +
             '</div>' +
           '</article>';
         }).join('');
 
-        var quickHtml = '';
-        if (state.quickEntries.length > 0) {
-          quickHtml = '<section class="card">' +
-            '<div class="text-10 mono muted" style="font-weight:700;text-transform:uppercase;margin-bottom:6px;">Dodane przekąski</div>' +
-            '<div class="divide">' +
-            state.quickEntries.map(function (q, idx) {
-              return '<div class="row-between text-xs" style="padding:7px 0;">' +
-                '<span style="font-weight:600;">' + esc(q.name) + '</span>' +
-                '<div class="row-wrap mono tabnum muted">' +
-                  '<span>' + q.kcal + ' kcal · B' + q.p + ' W' + q.c + ' T' + q.f + '</span>' +
-                  '<button type="button" class="btn btn-icon" style="height:24px;width:24px;" onclick="removeQuick(' + idx + ')">✕</button>' +
-                '</div>' +
-              '</div>';
-            }).join('') +
-            '</div></section>';
-        }
+        var quickHtml = state.quickEntries.length === 0 ? '' :
+          '<section class="card anim-in"><h3 class="h3" style="margin-bottom:8px;">Dodatki i wpisy ręczne</h3><div class="divide">' +
+          state.quickEntries.map(function (q, idx) {
+            return '<div class="row-between text-sm" style="padding:9px 0;"><span>' + esc(q.name) + '</span>' +
+              '<div class="row-wrap tabnum muted"><span>' + q.kcal + ' kcal · B' + q.p + ' W' + q.c + ' T' + q.f + '</span>' +
+              '<button class="btn btn-icon" style="width:28px;height:28px;" type="button" onclick="removeQuick(' + idx + ')">✕</button></div></div>';
+          }).join('') + '</div></section>';
 
         el.innerHTML = '<div class="stack-md">' +
-          '<section class="card row-between">' +
-            '<div><div class="eyebrow mono">Makro-Optymalizator</div><h1 class="h1">Plan Dnia</h1></div>' +
+          '<section class="row-between anim-in">' +
+            '<div><div class="eyebrow">Cel: ' + t.kcal + ' kcal · 100 dań</div><h1 class="h1">Twój dzień</h1></div>' +
             '<div class="row-wrap">' +
-              '<button type="button" class="btn btn-primary mono" onclick="smartOptimizeDay()">' + icon('swap', 12) + ' Inteligentnie dobierz dzień</button>' +
-              '<button type="button" class="btn mono" onclick="openQuickModal()">' + icon('plus', 12) + ' Przekąska</button>' +
-              '<button type="button" class="btn mono" onclick="pushDayToShopping()">' + icon('shop', 12) + ' Na zakupy</button>' +
-              '<button type="button" class="btn btn-dark mono" onclick="saveDayToHistory()">Zapisz dzień</button>' +
+              '<button class="btn btn-primary" type="button" onclick="smartOptimizeDay()">' + icon('swap', 15) + ' Dobierz dzień</button>' +
+              '<button class="btn btn-amber" type="button" onclick="openTopUpModal()">' + icon('bolt', 15) + ' Domknij dzień</button>' +
+              '<button class="btn" type="button" onclick="openQuickModal()">' + icon('plus', 15) + ' Wpis</button>' +
+              '<button class="btn" type="button" onclick="aggregateShopping()">Na zakupy</button>' +
+              '<button class="btn btn-dark" type="button" onclick="saveDayPreset()">Zapisz preset</button>' +
             '</div>' +
           '</section>' +
-          '<section class="grid-macro">' +
-            renderMacroCard('Energia', tot.kcal, t.kcal, ' kcal', 'var(--green)') +
-            renderMacroCard('Białko', tot.p, t.p, 'g', 'var(--ink)') +
-            renderMacroCard('Węglowodany', tot.c, t.c, 'g', '#6B7280') +
-            renderMacroCard('Tłuszcze', tot.f, t.f, 'g', '#8C939A') +
+          '<section class="grid-macro anim-in">' +
+            macroTile('Energia', tot.kcal, t.kcal, ' kcal', 'var(--green)') +
+            macroTile('Białko', tot.p, t.p, 'g', 'var(--ink)') +
+            macroTile('Węgle', tot.c, t.c, 'g', '#8E8E93') +
+            macroTile('Tłuszcze', tot.f, t.f, 'g', '#AEAEB2') +
           '</section>' +
-          '<section class="grid-2">' + slotsHtml + '</section>' +
+          '<section class="grid-2">' + cards + '</section>' +
           quickHtml +
         '</div>';
       }
 
-      window.removeQuick = function (idx) {
-        state.quickEntries.splice(idx, 1);
-        safeSave();
-        render();
+      window.swapSlot = function (sl) {
+        var cur = state.daySlots[sl].id;
+        var pool = allRecipes().filter(function (r) { return r.cat === sl && r.id !== cur; });
+        if (!pool.length) return;
+        var next = pool[Math.floor(Math.random() * pool.length)];
+        state.daySlots[sl].id = next.id; saveState(); render(); toast('Zamieniono: ' + next.name);
       };
-
-      window.pushDayToShopping = function () {
-        var added = 0;
-        ['sniadanie', 'obiad', 'kolacja', 'deser'].forEach(function (sl) {
-          var s = state.daySlots[sl];
-          var r = findRecipe(s.id);
-          var m = Number(s.mult) || 1;
-          r.ingredients.forEach(function (ing) {
-            var amt = Math.round(ing.amount * m * 10) / 10;
-            state.shopping.push({
-              id: Date.now() + Math.random(),
-              item: ing.item,
-              qty: amt + ' ' + ing.unit,
-              checked: false
-            });
-            added++;
-          });
-        });
-        safeSave();
-        toast('Dodano ' + added + ' pozycji do zakupów');
-      };
-
-      window.saveDayToHistory = function () {
+      window.toggleLock = function (sl) { state.daySlots[sl].locked = !state.daySlots[sl].locked; saveState(); render(); };
+      window.setMult = function (sl, v) { state.daySlots[sl].mult = Number(v) || 1; saveState(); render(); };
+      window.removeQuick = function (idx) { state.quickEntries.splice(idx, 1); saveState(); render(); };
+      window.saveDayPreset = function () {
         state.history.unshift({
           id: Date.now(),
           date: new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-          totals: calcDayTotals(),
-          daySlots: clone(state.daySlots),
-          quickEntries: clone(state.quickEntries)
+          totals: calcTotals(), daySlots: clone(state.daySlots), quickEntries: clone(state.quickEntries)
         });
-        safeSave();
-        toast('Zapisano dzień w historii');
+        saveState(); toast('Zapisano dzień w historii');
       };
 
       function renderBase(el) {
-        var f = state.filters;
-        var all = allRecipes();
+        var f = state.filters, all = allRecipes();
         var filtered = all.filter(function (r) {
           if (f.cat !== 'all' && r.cat !== f.cat) return false;
           if (f.time !== 'all' && r.timeTag !== f.time) return false;
           if (f.gear !== 'all' && r.gear.indexOf(f.gear) === -1) return false;
           if (f.onlyFav && state.favorites.indexOf(r.id) === -1) return false;
           if (f.q && r.name.toLowerCase().indexOf(f.q.toLowerCase()) === -1) return false;
+          if (f.fridge) {
+            var tokens = f.fridge.toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            var okAll = tokens.every(function (tok) {
+              return r.ingredients.some(function (i) { return i.item.toLowerCase().indexOf(tok) !== -1; });
+            });
+            if (!okAll) return false;
+          }
           return true;
         });
 
-        var cards = filtered.map(function (r) {
-          var fav = state.favorites.indexOf(r.id) !== -1;
-          return '<article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
-            '<div>' +
-              '<div class="row-between" style="margin-bottom:6px;">' +
-                '<span class="tag mono">' + esc(r.timeTag) + ' · ' + r.min + 'm · ' + esc(r.cat) + '</span>' +
-                '<button type="button" class="btn btn-icon' + (fav ? ' btn-active' : '') + '" onclick="toggleFav(\'' + esc(r.id) + '\')">' + icon('heart', 13) + '</button>' +
-              '</div>' +
-              '<h3 class="h3">' + esc(r.name) + '</h3>' +
-              '<div class="text-xs mono tabnum muted" style="margin-top:6px;">' +
-                '<strong style="color:var(--ink);">' + r.macros.kcal + ' kcal</strong> · B ' + r.macros.p + 'g · W ' + r.macros.c + 'g · T ' + r.macros.f + 'g' +
-              '</div>' +
-              '<div class="text-11 mono muted" style="margin-top:4px;">' + esc(r.gear.join(' + ')) + '</div>' +
-            '</div>' +
-            '<div class="grid-2-fixed" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);">' +
-              '<button type="button" class="btn btn-dark btn-sm mono" onclick="openCookModal(\'' + esc(r.id) + '\', 1)">Gotuj</button>' +
-              '<button type="button" class="btn btn-sm mono" onclick="putInDay(\'' + esc(r.id) + '\')">+ Do dnia</button>' +
-            '</div>' +
-          '</article>';
-        }).join('');
-
         el.innerHTML = '<div class="stack-md">' +
-          '<section class="card stack-sm">' +
+          '<section class="card stack-sm anim-in">' +
             '<div class="row-between">' +
-              '<div><div class="eyebrow mono">Zero Grzybów &amp; Zero Ryb</div><h1 class="h1">Baza (' + filtered.length + ' / ' + all.length + ')</h1></div>' +
+              '<div><div class="eyebrow">Zero grzybów · Zero ryb</div><h1 class="h1">Baza (' + filtered.length + '/' + all.length + ')</h1></div>' +
               '<div class="row-wrap">' +
-                '<button type="button" class="btn btn-primary btn-sm mono" onclick="openAddRecipeModal()">' + icon('plus', 12) + ' Dodaj przepis</button>' +
-                '<button type="button" class="btn btn-sm mono' + (f.onlyFav ? ' btn-active' : '') + '" onclick="toggleOnlyFav()">' + icon('heart', 12) + ' Ulubione</button>' +
+                '<button class="btn btn-primary btn-sm" type="button" onclick="openAddRecipeModal()">' + icon('plus', 14) + ' Dodaj przepis</button>' +
+                '<button class="btn btn-sm' + (f.onlyFav ? ' btn-active' : '') + '" type="button" onclick="toggleOnlyFav()">' + icon('fav', 14) + ' Ulubione</button>' +
               '</div>' +
             '</div>' +
             '<div class="grid-filters">' +
-              '<input id="base-search" class="input" type="search" placeholder="Szukaj przepisu..." value="' + esc(f.q) + '" />' +
-              '<select class="select mono text-11" onchange="setFilter(\'cat\', this.value)">' +
-                '<option value="all"' + (f.cat==='all'?' selected':'') + '>Wszystkie kategorie</option>' +
-                '<option value="sniadanie"' + (f.cat==='sniadanie'?' selected':'') + '>Śniadanie</option>' +
-                '<option value="obiad"' + (f.cat==='obiad'?' selected':'') + '>Obiad</option>' +
-                '<option value="kolacja"' + (f.cat==='kolacja'?' selected':'') + '>Kolacja</option>' +
-                '<option value="deser"' + (f.cat==='deser'?' selected':'') + '>Deser / Przekąska</option>' +
+              '<input id="q-search" class="input" type="search" placeholder="Szukaj po nazwie..." value="' + esc(f.q) + '" />' +
+              '<input id="q-fridge" class="input" type="search" placeholder="Mam w lodówce (np. kurczak, ryż)" value="' + esc(f.fridge) + '" />' +
+              '<select class="select" onchange="setFilter(\'cat\', this.value)">' +
+                '<option value="all"' + (f.cat==='all'?' selected':'') + '>Wszystkie kat.</option>' +
+                '<option value="sniadanie"' + (f.cat==='sniadanie'?' selected':'') + '>Śniadanie (25)</option>' +
+                '<option value="obiad"' + (f.cat==='obiad'?' selected':'') + '>Obiad (30)</option>' +
+                '<option value="kolacja"' + (f.cat==='kolacja'?' selected':'') + '>Kolacja (25)</option>' +
+                '<option value="deser"' + (f.cat==='deser'?' selected':'') + '>Deser (20)</option>' +
               '</select>' +
-              '<select class="select mono text-11" onchange="setFilter(\'time\', this.value)">' +
+              '<select class="select" onchange="setFilter(\'time\', this.value)">' +
                 '<option value="all"' + (f.time==='all'?' selected':'') + '>Każdy czas</option>' +
                 '<option value="A"' + (f.time==='A'?' selected':'') + '>A: ≤ 20 min</option>' +
-                '<option value="B"' + (f.time==='B'?' selected':'') + '>B: ≤ 40 min</option>' +
+                '<option value="B"' + (f.time==='B'?' selected':'') + '>B: 21–40 min</option>' +
               '</select>' +
-              '<select class="select mono text-11" onchange="setFilter(\'gear\', this.value)">' +
-                '<option value="all"' + (f.gear==='all'?' selected':'') + '>Cały sprzęt</option>' +
-                '<option value="TM"' + (f.gear==='TM'?' selected':'') + '>TM</option>' +
-                '<option value="AF"' + (f.gear==='AF'?' selected':'') + '>AF</option>' +
+              '<select class="select" onchange="setFilter(\'gear\', this.value)">' +
+                '<option value="all"' + (f.gear==='all'?' selected':'') + '>Każdy sprzęt</option>' +
+                '<option value="TM"' + (f.gear==='TM'?' selected':'') + '>Thermomix (TM)</option>' +
+                '<option value="AF"' + (f.gear==='AF'?' selected':'') + '>Air Fryer (AF)</option>' +
                 '<option value="piekarnik"' + (f.gear==='piekarnik'?' selected':'') + '>Piekarnik</option>' +
                 '<option value="indukcja"' + (f.gear==='indukcja'?' selected':'') + '>Indukcja</option>' +
                 '<option value="mikrofala"' + (f.gear==='mikrofala'?' selected':'') + '>Mikrofala</option>' +
@@ -1706,331 +1272,354 @@
             '</div>' +
           '</section>' +
           '<section class="grid-3">' +
-            (cards || '<div class="card muted mono text-xs" style="grid-column:1/-1;text-align:center;padding:30px;">Brak wyników.</div>') +
+            filtered.map(function (r, idx) {
+              var fav = state.favorites.indexOf(r.id) !== -1;
+              return '<article class="card anim-in" style="animation-delay:' + Math.min(idx * 0.015, 0.25) + 's;display:flex;flex-direction:column;justify-content:space-between;">' +
+                '<div>' +
+                  '<div class="row-between" style="margin-bottom:6px;">' +
+                    '<span class="meta-line">' + esc(r.cat) + ' · ' + r.timeTag + ' (' + r.min + 'm)</span>' +
+                    '<button class="btn btn-icon' + (fav ? ' btn-active' : '') + '" type="button" onclick="toggleFav(\'' + esc(r.id) + '\')">' + icon('fav', 15) + '</button>' +
+                  '</div>' +
+                  '<h3 class="h3">' + esc(r.name) + '</h3>' +
+                  '<div class="text-sm tabnum muted" style="margin-top:6px;"><strong style="color:var(--ink);">' + r.macros.kcal + ' kcal</strong> · B' + r.macros.p + ' · W' + r.macros.c + ' · T' + r.macros.f + '</div>' +
+                  '<div class="text-xs muted" style="margin-top:4px;">' + esc(r.gear.join(' + ')) + '</div>' +
+                '</div>' +
+                '<div class="row-wrap" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">' +
+                  '<button class="btn btn-primary btn-sm" type="button" style="flex:1;" onclick="openCookModal(\'' + esc(r.id) + '\', 1)">Gotuj</button>' +
+                  '<button class="btn btn-sm" type="button" onclick="putInDay(\'' + esc(r.id) + '\')">+ Dzień</button>' +
+                '</div>' +
+              '</article>';
+            }).join('') +
           '</section>' +
         '</div>';
 
-        var inp = document.getElementById('base-search');
-        if (inp) {
-          inp.addEventListener('input', function (e) {
-            state.filters.q = e.target.value;
-            renderBase(el);
-            var n = document.getElementById('base-search');
-            if (n) { n.focus(); n.setSelectionRange(state.filters.q.length, state.filters.q.length); }
-          });
-        }
+        var s1 = document.getElementById('q-search');
+        if (s1) s1.addEventListener('input', function (e) { state.filters.q = e.target.value; renderBase(el); var n = document.getElementById('q-search'); if (n) { n.focus(); n.setSelectionRange(state.filters.q.length, state.filters.q.length); } });
+        var s2 = document.getElementById('q-fridge');
+        if (s2) s2.addEventListener('input', function (e) { state.filters.fridge = e.target.value; renderBase(el); var n = document.getElementById('q-fridge'); if (n) { n.focus(); n.setSelectionRange(state.filters.fridge.length, state.filters.fridge.length); } });
       }
 
       window.setFilter = function (k, v) { state.filters[k] = v; render(); };
       window.toggleOnlyFav = function () { state.filters.onlyFav = !state.filters.onlyFav; render(); };
       window.toggleFav = function (id) {
-        var idx = state.favorites.indexOf(id);
-        if (idx >= 0) { state.favorites.splice(idx, 1); toast('Usunięto z ulubionych'); }
+        var i = state.favorites.indexOf(id);
+        if (i >= 0) { state.favorites.splice(i, 1); toast('Usunięto z ulubionych'); }
         else { state.favorites.push(id); toast('Dodano do ulubionych'); }
-        safeSave();
-        render();
+        saveState(); render();
       };
       window.putInDay = function (id) {
         var r = findRecipe(id);
-        state.daySlots[r.cat] = { id: r.id, mult: 1.0, locked: true };
-        safeSave();
-        toast('Dodano do slotu: ' + r.cat);
+        state.daySlots[r.cat] = { id: r.id, mult: 1, locked: true };
+        saveState(); toast('Wstawiono do: ' + r.cat);
       };
 
       function renderShopping(el) {
+        var zones = ['Mięso', 'Nabiał & Jaja', 'Suche & Pieczywo', 'Warzywa & Przyprawy'];
         var unchecked = state.shopping.filter(function (x) { return !x.checked; }).length;
+
         var listHtml = state.shopping.length === 0
-          ? '<div class="card muted mono text-xs" style="text-align:center;padding:32px;">Lista jest pusta. Użyj „Na zakupy” w zakładce Dzień.</div>'
-          : '<section class="card" style="padding:0;"><div class="divide">' +
-            state.shopping.map(function (it, idx) {
-              return '<div class="shop-item" onclick="toggleShop(' + idx + ')">' +
-                '<div class="checkbox' + (it.checked ? ' checked' : '') + '">' + (it.checked ? icon('check', 12) : '') + '</div>' +
-                '<span class="' + (it.checked ? 'strike' : '') + '" style="flex:1;">' + esc(it.item) + '</span>' +
-                '<span class="text-xs mono tabnum muted">' + esc(it.qty) + '</span>' +
-              '</div>';
-            }).join('') + '</div></section>';
+          ? '<div class="card muted text-sm" style="text-align:center;padding:34px;">Lista jest pusta. Kliknij „Na zakupy” w zakładce Dzień.</div>'
+          : '<section class="card" style="padding:0;overflow:hidden;">' + zones.map(function (z) {
+              var rows = state.shopping.map(function (it, idx) { return { it: it, idx: idx }; })
+                .filter(function (o) { return (o.it.zone || classifyZone(o.it.item)) === z; });
+              if (!rows.length) return '';
+              return '<div class="zone-title">' + esc(z) + '</div><div class="divide">' +
+                rows.map(function (o) {
+                  return '<div class="shop-row" onclick="toggleShop(' + o.idx + ')">' +
+                    '<div class="check-circle' + (o.it.checked ? ' checked' : '') + '">' + (o.it.checked ? icon('check', 13) : '') + '</div>' +
+                    '<span class="' + (o.it.checked ? 'strike' : '') + '" style="flex:1;font-weight:500;">' + esc(o.it.item) + '</span>' +
+                    '<span class="text-xs tabnum muted" style="font-weight:600;">' + esc(o.it.qty) + '</span>' +
+                  '</div>';
+                }).join('') + '</div>';
+            }).join('') + '</section>';
 
         el.innerHTML = '<div class="stack-md">' +
-          '<section class="card row-between">' +
-            '<div><div class="eyebrow mono">Lista Zakupów</div><h1 class="h1">Do kupienia: ' + unchecked + '</h1></div>' +
+          '<section class="row-between anim-in">' +
+            '<div><div class="eyebrow">4 strefy sklepu</div><h1 class="h1">Zakupy (' + unchecked + ')</h1></div>' +
             '<div class="row-wrap">' +
-              '<button type="button" class="btn btn-sm mono" onclick="copyShopping()">Kopiuj</button>' +
-              '<button type="button" class="btn btn-sm mono" onclick="clearDoneShopping()">Usuń kupione</button>' +
-              '<button type="button" class="btn btn-sm btn-danger mono" onclick="clearAllShopping()">Wyczyść</button>' +
+              '<button class="btn btn-primary btn-sm" type="button" onclick="copyToAppleNotes()">' + icon('copy', 14) + ' Kopiuj do Notatek iOS</button>' +
+              '<button class="btn btn-sm" type="button" onclick="clearDoneShop()">Usuń kupione</button>' +
+              '<button class="btn btn-danger btn-sm" type="button" onclick="clearAllShop()">Wyczyść</button>' +
             '</div>' +
           '</section>' +
-          '<form id="shop-add-form" style="display:flex;gap:8px;">' +
-            '<input id="shop-new" class="input" type="text" placeholder="Dodaj własny produkt..." style="flex:1;" />' +
-            '<button class="btn btn-dark mono" type="submit">Dodaj</button>' +
+          '<form id="shop-form" style="display:flex;gap:8px;">' +
+            '<input id="shop-input" class="input" type="text" placeholder="Dodaj własny produkt..." style="flex:1;" />' +
+            '<button class="btn btn-dark" type="submit">Dodaj</button>' +
           '</form>' +
           listHtml +
         '</div>';
 
-        var sf = document.getElementById('shop-add-form');
-        if (sf) {
-          sf.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var v = document.getElementById('shop-new').value.trim();
-            if (!v) return;
-            state.shopping.unshift({ id: Date.now(), item: v, qty: '1 szt.', checked: false });
-            safeSave();
-            render();
-          });
-        }
+        var sf = document.getElementById('shop-form');
+        if (sf) sf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = document.getElementById('shop-input').value.trim(); if (!v) return;
+          state.shopping.unshift({ id: Date.now(), item: v, qty: '1 szt.', zone: classifyZone(v), checked: false });
+          saveState(); render();
+        });
       }
 
-      window.toggleShop = function (idx) {
-        if (!state.shopping[idx]) return;
-        state.shopping[idx].checked = !state.shopping[idx].checked;
-        safeSave();
-        render();
-      };
-      window.clearDoneShopping = function () {
-        state.shopping = state.shopping.filter(function (x) { return !x.checked; });
-        safeSave();
-        render();
-      };
-      window.clearAllShopping = function () {
-        state.shopping = [];
-        safeSave();
-        render();
-      };
-      window.copyShopping = function () {
-        var txt = state.shopping.filter(function (x) { return !x.checked; })
-          .map(function (x) { return '- ' + x.item + ' (' + x.qty + ')'; }).join('\n');
-        var ta = document.createElement('textarea');
-        ta.value = txt || 'Lista zakupów jest pusta';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); toast('Skopiowano do schowka'); } catch (e) { toast('Nie udało się skopiować'); }
+      window.toggleShop = function (idx) { if (!state.shopping[idx]) return; state.shopping[idx].checked = !state.shopping[idx].checked; saveState(); render(); };
+      window.clearDoneShop = function () { state.shopping = state.shopping.filter(function (x) { return !x.checked; }); saveState(); render(); };
+      window.clearAllShop = function () { state.shopping = []; saveState(); render(); };
+      window.copyToAppleNotes = function () {
+        var zones = ['Mięso', 'Nabiał & Jaja', 'Suche & Pieczywo', 'Warzywa & Przyprawy'];
+        var lines = ['ThermoCore — Lista zakupów', ''];
+        zones.forEach(function (z) {
+          var items = state.shopping.filter(function (x) { return !x.checked && (x.zone || classifyZone(x.item)) === z; });
+          if (!items.length) return;
+          lines.push(z.toUpperCase());
+          items.forEach(function (x) { lines.push('[ ] ' + x.item + ' — ' + x.qty); });
+          lines.push('');
+        });
+        var ta = document.createElement('textarea'); ta.value = lines.join('\n').trim();
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Skopiowano do Notatek iOS'); } catch (e) { toast('Błąd kopiowania'); }
         document.body.removeChild(ta);
       };
 
-      function renderHistory(el) {
+      function renderFav(el) {
         var favs = allRecipes().filter(function (r) { return state.favorites.indexOf(r.id) !== -1; });
-        el.innerHTML = '<div class="stack-lg">' +
-          '<section class="card" style="padding:0;">' +
-            '<div style="padding:12px 14px;border-bottom:1px solid var(--line);"><h2 class="h2">Ulubione (' + favs.length + ')</h2></div>' +
-            (favs.length === 0 ? '<div class="muted text-xs mono" style="padding:16px;">Brak ulubionych.</div>' :
+        el.innerHTML = '<div class="stack-md">' +
+          '<section class="anim-in"><div class="eyebrow">Twoja kolekcja</div><h1 class="h1">Ulubione (' + favs.length + ')</h1></section>' +
+          '<section class="card" style="padding:0;overflow:hidden;">' +
+            (favs.length === 0 ? '<div class="muted text-sm" style="padding:28px;text-align:center;">Brak ulubionych przepisów.</div>' :
               '<div class="divide">' + favs.map(function (r) {
-                return '<div class="row-between" style="padding:10px 14px;">' +
-                  '<div><div style="font-weight:700;">' + esc(r.name) + '</div>' +
-                  '<div class="text-11 mono tabnum muted">' + r.macros.kcal + ' kcal · B' + r.macros.p + 'g W' + r.macros.c + 'g T' + r.macros.f + 'g</div></div>' +
-                  '<div class="row-wrap"><button class="btn btn-dark btn-sm mono" type="button" onclick="openCookModal(\'' + esc(r.id) + '\', 1)">Gotuj</button>' +
-                  '<button class="btn btn-sm mono" type="button" onclick="putInDay(\'' + esc(r.id) + '\')">+ Dzień</button></div>' +
+                return '<div class="row-between" style="padding:14px 16px;">' +
+                  '<div><div style="font-weight:600;">' + esc(r.name) + '</div>' +
+                  '<div class="text-xs tabnum muted">' + r.macros.kcal + ' kcal · B' + r.macros.p + ' W' + r.macros.c + ' T' + r.macros.f + '</div></div>' +
+                  '<div class="row-wrap"><button class="btn btn-primary btn-sm" type="button" onclick="openCookModal(\'' + esc(r.id) + '\', 1)">Gotuj</button>' +
+                  '<button class="btn btn-sm" type="button" onclick="putInDay(\'' + esc(r.id) + '\')">+ Dzień</button></div>' +
                 '</div>';
               }).join('') + '</div>') +
           '</section>' +
-          '<section class="card" style="padding:0;">' +
-            '<div style="padding:12px 14px;border-bottom:1px solid var(--line);"><h2 class="h2">Historia dni (' + state.history.length + ')</h2></div>' +
-            (state.history.length === 0 ? '<div class="muted text-xs mono" style="padding:16px;">Brak zapisanych dni.</div>' :
+          '<section class="card" style="padding:0;overflow:hidden;">' +
+            '<div style="padding:14px 16px;border-bottom:1px solid var(--line);"><h2 class="h2">Historia / Presety dni (' + state.history.length + ')</h2></div>' +
+            (state.history.length === 0 ? '<div class="muted text-sm" style="padding:24px;text-align:center;">Brak zapisanych dni.</div>' :
               '<div class="divide">' + state.history.map(function (h) {
-                return '<div class="row-between" style="padding:10px 14px;">' +
-                  '<div><div class="text-10 mono text-green" style="font-weight:700;">' + esc(h.date) + '</div>' +
-                  '<div class="text-xs mono tabnum">' + h.totals.kcal + ' kcal · B ' + h.totals.p + 'g · W ' + h.totals.c + 'g · T ' + h.totals.f + 'g</div></div>' +
-                  '<button class="btn btn-sm mono" type="button" onclick="loadHist(' + h.id + ')">Wczytaj</button>' +
+                return '<div class="row-between" style="padding:14px 16px;">' +
+                  '<div><div class="text-xs text-green" style="font-weight:700;">' + esc(h.date) + '</div>' +
+                  '<div class="text-sm tabnum">' + h.totals.kcal + ' kcal · B ' + h.totals.p + 'g · W ' + h.totals.c + 'g · T ' + h.totals.f + 'g</div></div>' +
+                  '<button class="btn btn-sm" type="button" onclick="loadHist(' + h.id + ')">Przywróć</button>' +
                 '</div>';
               }).join('') + '</div>') +
           '</section>' +
         '</div>';
       }
-
       window.loadHist = function (id) {
-        var h = state.history.filter(function (x) { return x.id === id; })[0];
-        if (!h) return;
-        state.daySlots = clone(h.daySlots);
-        state.quickEntries = clone(h.quickEntries || []);
-        state.tab = 'day';
-        safeSave();
-        render();
-        toast('Wczytano dzień z historii');
+        var h = state.history.filter(function (x) { return x.id === id; })[0]; if (!h) return;
+        state.daySlots = clone(h.daySlots); state.quickEntries = clone(h.quickEntries || []);
+        state.tab = 'day'; saveState(); render(); toast('Przywrócono preset dnia');
       };
 
       function renderProfile(el) {
         var t = state.targets;
         el.innerHTML = '<div class="stack-md">' +
+          '<section class="anim-in"><div class="eyebrow">Ustawienia</div><h1 class="h1">Profil & cele</h1></section>' +
           '<section class="card">' +
-            '<div class="eyebrow mono">Cele Dzienne</div><h1 class="h1" style="margin-bottom:12px;">Edycja Makro</h1>' +
+            '<h2 class="h2" style="margin-bottom:12px;">Cele dzienne</h2>' +
             '<form id="targets-form" class="stack-sm">' +
               '<div class="grid-macro">' +
-                '<div><label class="label mono">Kcal</label><input id="t-kcal" class="input mono tabnum" type="number" value="' + t.kcal + '" required /></div>' +
-                '<div><label class="label mono">Białko (g)</label><input id="t-p" class="input mono tabnum" type="number" value="' + t.p + '" required /></div>' +
-                '<div><label class="label mono">Węgle (g)</label><input id="t-c" class="input mono tabnum" type="number" value="' + t.c + '" required /></div>' +
-                '<div><label class="label mono">Tłuszcze (g)</label><input id="t-f" class="input mono tabnum" type="number" value="' + t.f + '" required /></div>' +
+                '<div><label class="label">Kcal</label><input id="t-kcal" class="input tabnum" type="number" value="' + t.kcal + '" required /></div>' +
+                '<div><label class="label">Białko (g)</label><input id="t-p" class="input tabnum" type="number" value="' + t.p + '" required /></div>' +
+                '<div><label class="label">Węgle (g)</label><input id="t-c" class="input tabnum" type="number" value="' + t.c + '" required /></div>' +
+                '<div><label class="label">Tłuszcze (g)</label><input id="t-f" class="input tabnum" type="number" value="' + t.f + '" required /></div>' +
               '</div>' +
-              '<button class="btn btn-primary mono" type="submit">Zapisz cele</button>' +
+              '<button class="btn btn-primary" type="submit">Zapisz cele</button>' +
             '</form>' +
           '</section>' +
           '<section class="card row-between">' +
-            '<div><h2 class="h2">Tryb ciemny OLED</h2><div class="text-xs muted">Wysoki kontrast do gotowania wieczorem.</div></div>' +
-            '<button class="btn mono" type="button" onclick="toggleTheme()">' + (state.theme === 'dark' ? 'Przełącz na Jasny' : 'Przełącz na OLED') + '</button>' +
+            '<div><h2 class="h2">Wygląd OLED</h2><div class="text-xs muted">Prawdziwa czerń #000000 i karty #1C1C1E.</div></div>' +
+            '<button class="btn" type="button" onclick="toggleTheme()">' + (state.theme === 'dark' ? 'Tryb Jasny' : 'Tryb OLED') + '</button>' +
           '</section>' +
           '<section class="card stack-sm">' +
-            '<h2 class="h2">Kopia zapasowa JSON</h2>' +
+            '<h2 class="h2">Kopia zapasowa i diagnostyka</h2>' +
             '<div class="row-wrap">' +
-              '<button class="btn mono" type="button" onclick="exportBackup()">Eksportuj do schowka</button>' +
-              '<button class="btn btn-danger mono" type="button" onclick="resetAll()">Resetuj dane</button>' +
+              '<button class="btn" type="button" onclick="exportBackup()">Eksport JSON</button>' +
+              '<button class="btn" type="button" onclick="runDiag()">Diagnostyka pamięci</button>' +
+              '<button class="btn btn-danger" type="button" onclick="resetAll()">Bezpieczny reset</button>' +
             '</div>' +
-            '<textarea id="import-box" class="textarea mono text-xs" rows="3" placeholder="Wklej JSON backupu..."></textarea>' +
-            '<button class="btn btn-dark mono" type="button" onclick="importBackup()" style="align-self:flex-start;">Importuj JSON</button>' +
+            '<div id="diag-out" class="text-xs muted hidden" style="padding:10px;background:var(--surface-2);border-radius:12px;"></div>' +
+            '<textarea id="import-box" class="textarea text-xs" rows="3" placeholder="Wklej JSON backupu..."></textarea>' +
+            '<button class="btn btn-dark" type="button" onclick="importBackup()" style="align-self:flex-start;">Importuj JSON</button>' +
           '</section>' +
         '</div>';
 
         var tf = document.getElementById('targets-form');
-        if (tf) {
-          tf.addEventListener('submit', function (e) {
-            e.preventDefault();
-            state.targets = {
-              kcal: Number(document.getElementById('t-kcal').value) || 3300,
-              p: Number(document.getElementById('t-p').value) || 185,
-              c: Number(document.getElementById('t-c').value) || 410,
-              f: Number(document.getElementById('t-f').value) || 100
-            };
-            safeSave();
-            render();
-            toast('Zapisano nowe cele');
-          });
-        }
+        if (tf) tf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.targets = {
+            kcal: Number(document.getElementById('t-kcal').value) || 3300,
+            p: Number(document.getElementById('t-p').value) || 185,
+            c: Number(document.getElementById('t-c').value) || 410,
+            f: Number(document.getElementById('t-f').value) || 100
+          };
+          saveState(); render(); toast('Zapisano nowe cele');
+        });
       }
 
+      window.runDiag = function () {
+        var out = document.getElementById('diag-out'); if (!out) return;
+        out.classList.remove('hidden');
+        try {
+          window.localStorage.setItem('__tc__', '1'); window.localStorage.removeItem('__tc__');
+          var raw = window.localStorage.getItem(STORAGE_KEY) || '';
+          out.innerHTML = 'localStorage: <strong>OK</strong> · Rozmiar: <strong>' + ((raw.length * 2) / 1024).toFixed(2) + ' KB</strong> · Przepisy w bazie: <strong>' + allRecipes().length + '</strong>';
+        } catch (e) { out.innerHTML = 'Ostrzeżenie: localStorage zablokowany (' + esc(e.message) + ')'; }
+      };
       window.exportBackup = function () {
-        var ta = document.createElement('textarea');
-        ta.value = JSON.stringify(state);
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); toast('Skopiowano backup JSON'); } catch (e) { toast('Błąd kopiowania'); }
+        var ta = document.createElement('textarea'); ta.value = JSON.stringify(state);
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Skopiowano backup JSON'); } catch (e) {}
         document.body.removeChild(ta);
       };
-
       window.importBackup = function () {
         var raw = (document.getElementById('import-box').value || '').trim();
         if (!raw) return toast('Wklej najpierw JSON');
-        try {
-          var parsed = JSON.parse(raw);
-          state = Object.assign(clone(DEFAULT_STATE), parsed);
-          safeSave();
-          render();
-          toast('Przywrócono dane');
-        } catch (e) {
-          toast('Nieprawidłowy JSON');
+        try { state = Object.assign(clone(DEFAULT_STATE), JSON.parse(raw)); saveState(); render(); toast('Zaimportowano backup'); }
+        catch (e) { toast('Nieprawidłowy JSON'); }
+      };
+      window.resetAll = function () {
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = clone(DEFAULT_STATE); saveState(); render(); toast('Zresetowano aplikację');
+      };
+
+      // ============================================================
+      // 7. MACRO TOP-UP MODAL
+      // ============================================================
+      window.openTopUpModal = function () {
+        var tot = calcTotals(), t = state.targets;
+        var defK = t.kcal - tot.kcal, defP = t.p - tot.p, defC = t.c - tot.c, defF = t.f - tot.f;
+        var sheet = document.getElementById('topup-sheet');
+        sheet.innerHTML =
+          '<div class="sheet-head"><h3 class="h2">Domknij dzień</h3><button class="header-btn" type="button" onclick="closeTopUpModal()">✕</button></div>' +
+          '<div class="sheet-body stack-sm">' +
+            '<div style="padding:12px;border-radius:14px;background:var(--green-soft);font-size:13px;font-weight:600;" class="tabnum">' +
+              'Brakuje: ' + (defK >= 0 ? '+' : '') + defK + ' kcal · B ' + (defP >= 0 ? '+' : '') + defP + 'g · W ' + (defC >= 0 ? '+' : '') + defC + 'g · T ' + (defF >= 0 ? '+' : '') + defF + 'g' +
+            '</div>' +
+            '<div class="divide">' + TOPUP_BOOSTERS.map(function (b) {
+              return '<div class="row-between" style="padding:12px 0;">' +
+                '<div><div style="font-weight:600;">' + esc(b.name) + '</div>' +
+                '<div class="text-xs tabnum muted">+' + b.kcal + ' kcal · B ' + b.p + 'g · W ' + b.c + 'g · T ' + b.f + 'g</div></div>' +
+                '<button class="btn btn-primary btn-sm" type="button" onclick="addTopUp(\'' + b.id + '\')">+ Dodaj</button>' +
+              '</div>';
+            }).join('') + '</div>' +
+          '</div>';
+        document.getElementById('topup-modal').classList.remove('hidden');
+      };
+      window.closeTopUpModal = function () { document.getElementById('topup-modal').classList.add('hidden'); };
+      window.addTopUp = function (bid) {
+        var b = TOPUP_BOOSTERS.filter(function (x) { return x.id === bid; })[0]; if (!b) return;
+        state.quickEntries.push({ name: b.name, kcal: b.kcal, p: b.p, c: b.c, f: b.f });
+        saveState(); render(); openTopUpModal(); toast('Dodano: ' + b.name);
+      };
+
+      // ============================================================
+      // 8. GUIDED COOK (1 STEP PER SCREEN + WAKE LOCK + WEB AUDIO)
+      // ============================================================
+      function fmtSec(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+      function releaseWakeLock() { if (cookState.wakeLock) { try { cookState.wakeLock.release(); } catch (e) {} cookState.wakeLock = null; } }
+
+      window.toggleWakeLock = function () {
+        if (!('wakeLock' in navigator)) return toast('Brak wsparcia Wake Lock');
+        if (cookState.wakeLock) { releaseWakeLock(); renderCookSheet(); toast('Ekran może się wygaszać'); }
+        else {
+          navigator.wakeLock.request('screen').then(function (lock) {
+            cookState.wakeLock = lock; renderCookSheet(); toast('Ekran pozostanie włączony');
+          }).catch(function () { toast('Nie udało się włączyć Wake Lock'); });
         }
       };
 
-      window.resetAll = function () {
-        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        state = clone(DEFAULT_STATE);
-        safeSave();
-        render();
-        toast('Zresetowano aplikację');
-      };
-
-      // ============================================================
-      // 7. MODALS (COOK + TIMER, QUICK, ADD RECIPE)
-      // ============================================================
       window.openCookModal = function (id, mult) {
-        var r = findRecipe(id);
-        mult = Number(mult) || 1;
-        clearInterval(timerState.id);
-        timerState = { id: null, sec: 180, running: false };
-
-        var panel = document.getElementById('cook-modal-panel');
-        panel.innerHTML =
-          '<div class="modal-head">' +
-            '<div style="min-width:0;">' +
-              '<div class="text-10 mono text-green" style="text-transform:uppercase;">' + esc(r.cat) + ' · ' + esc(r.timeTag) + ' (' + r.min + ' min) · ' + esc(r.gear.join(' + ')) + '</div>' +
-              '<h2 class="h2" style="color:#FFF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(r.name) + '</h2>' +
-            '</div>' +
-            '<button class="btn btn-icon" type="button" style="background:transparent;color:#FFF;border-color:#3A3F45;" onclick="closeCookModal()">✕</button>' +
-          '</div>' +
-          '<div class="modal-body stack-md">' +
-            '<div class="macro-strip tabnum">' +
-              '<div><div class="text-10 mono muted">KCAL</div><div class="h2">' + Math.round(r.macros.kcal * mult) + '</div></div>' +
-              '<div><div class="text-10 mono muted">BIAŁKO</div><div class="h2">' + Math.round(r.macros.p * mult) + 'g</div></div>' +
-              '<div><div class="text-10 mono muted">WĘGLE</div><div class="h2">' + Math.round(r.macros.c * mult) + 'g</div></div>' +
-              '<div><div class="text-10 mono muted">TŁUSZCZE</div><div class="h2">' + Math.round(r.macros.f * mult) + 'g</div></div>' +
-            '</div>' +
-            '<div>' +
-              '<div class="text-11 mono" style="font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px;">Składniki (' + mult + '×)</div>' +
-              '<div class="divide">' +
-              r.ingredients.map(function (i) {
-                var a = Math.round(i.amount * mult * 10) / 10;
-                return '<div class="row-between text-xs" style="padding:7px 0;"><span>' + esc(i.item) + '</span><span class="mono tabnum" style="font-weight:700;">' + a + ' ' + esc(i.unit) + '</span></div>';
-              }).join('') +
-              '</div>' +
-            '</div>' +
-            '<div>' +
-              '<div class="text-11 mono" style="font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px;">Instrukcja krok po kroku</div>' +
-              '<div class="stack-sm">' +
-              r.steps.map(function (s, idx) {
-                return '<div class="step-card">' +
-                  '<div class="text-10 mono text-green" style="font-weight:700;margin-bottom:3px;">KROK ' + (idx + 1) + '</div>' +
-                  '<div class="text-xs">' + esc(s) + '</div>' +
-                '</div>';
-              }).join('') +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-foot">' +
-            '<div class="row-wrap">' +
-              '<span class="text-10 mono muted">MINUTNIK</span>' +
-              '<span id="timer-val" class="mono tabnum" style="font-size:20px;font-weight:700;">03:00</span>' +
-              '<button type="button" class="btn btn-sm mono" onclick="setTimer(60)">1m</button>' +
-              '<button type="button" class="btn btn-sm mono" onclick="setTimer(180)">3m</button>' +
-              '<button type="button" class="btn btn-sm mono" onclick="setTimer(600)">10m</button>' +
-            '</div>' +
-            '<div class="row-wrap">' +
-              '<button id="timer-btn" type="button" class="btn btn-primary mono" onclick="toggleTimer()">Start</button>' +
-              '<button type="button" class="btn mono" onclick="setTimer(180)">Reset</button>' +
-            '</div>' +
-          '</div>';
-
-        document.getElementById('cook-modal').classList.remove('hidden');
+        clearInterval(cookState.timerId);
+        cookState.recipeId = id; cookState.mult = Number(mult) || 1;
+        cookState.stepIdx = 0; cookState.sec = 180; cookState.running = false;
+        renderCookSheet(); document.getElementById('cook-modal').classList.remove('hidden');
       };
-
       window.closeCookModal = function () {
-        clearInterval(timerState.id);
-        timerState.running = false;
+        clearInterval(cookState.timerId); cookState.running = false; releaseWakeLock();
         document.getElementById('cook-modal').classList.add('hidden');
       };
 
-      function fmtSec(s) {
-        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      function renderCookSheet() {
+        var r = findRecipe(cookState.recipeId), m = cookState.mult;
+        var totalSteps = r.steps.length, idx = cookState.stepIdx;
+        var pct = Math.round(((idx + 1) / totalSteps) * 100);
+        var lanesHtml = (r.lanes || []).length === 0 ? '' :
+          '<div class="lane-row">' + r.lanes.map(function (ln) {
+            return '<div class="lane-card"><div class="text-xs text-green" style="font-weight:700;">' + esc(ln.gear) + '</div><div class="text-xs" style="margin-top:2px;">' + esc(ln.task) + '</div></div>';
+          }).join('') + '</div>';
+
+        document.getElementById('cook-sheet').innerHTML =
+          '<div class="sheet-head">' +
+            '<div style="min-width:0;"><div class="eyebrow">Krok ' + (idx + 1) + ' z ' + totalSteps + '</div><h2 class="h2" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(r.name) + '</h2></div>' +
+            '<div class="row-wrap" style="gap:6px;">' +
+              '<button class="btn btn-sm' + (cookState.wakeLock ? ' btn-active' : '') + '" type="button" onclick="toggleWakeLock()">' + (cookState.wakeLock ? 'Ekran ON' : 'Wake Lock') + '</button>' +
+              '<button class="header-btn" type="button" onclick="closeCookModal()">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bar-track" style="margin:0;border-radius:0;height:4px;"><div class="bar-fill" style="width:' + pct + '%;background:var(--green);border-radius:0;"></div></div>' +
+          '<div class="sheet-body stack-md">' +
+            '<div class="cook-readout tabnum">' +
+              '<div class="dial-box"><div class="text-xs muted">CZAS</div><div class="dial-val">' + r.min + 'm</div></div>' +
+              '<div class="dial-box"><div class="text-xs muted">TEMP. TM</div><div class="dial-val text-green">' + esc(r.tmTemp || '—') + '</div></div>' +
+              '<div class="dial-box"><div class="text-xs muted">OBROTY</div><div class="dial-val">' + esc(r.tmSpeed || '—') + '</div></div>' +
+            '</div>' +
+            '<div class="step-hero anim-in">' + esc(r.steps[idx]) + '</div>' +
+            lanesHtml +
+            '<div class="card" style="padding:12px 14px;">' +
+              '<div class="text-xs muted" style="font-weight:700;text-transform:uppercase;margin-bottom:6px;">Składniki (' + m + '×)</div>' +
+              '<div class="divide">' + r.ingredients.map(function (i) {
+                return '<div class="row-between text-xs" style="padding:5px 0;"><span>' + esc(i.item) + '</span><span class="tabnum" style="font-weight:700;">' + (Math.round(i.amount * m * 10) / 10) + ' ' + esc(i.unit) + '</span></div>';
+              }).join('') + '</div>' +
+            '</div>' +
+            '<div class="card row-between" style="padding:12px 14px;">' +
+              '<div class="row-wrap"><span class="muted">' + icon('timer', 18) + '</span><span id="c-timer" class="tabnum" style="font-size:22px;font-weight:700;">' + fmtSec(cookState.sec) + '</span></div>' +
+              '<div class="row-wrap">' +
+                '<button class="btn btn-sm" type="button" onclick="setCookTimer(60)">1m</button>' +
+                '<button class="btn btn-sm" type="button" onclick="setCookTimer(180)">3m</button>' +
+                '<button class="btn btn-sm" type="button" onclick="setCookTimer(600)">10m</button>' +
+                '<button id="c-tbtn" class="btn btn-primary btn-sm" type="button" onclick="toggleCookTimer()">' + (cookState.running ? 'Pauza' : 'Start') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="sheet-foot" style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;">' +
+            '<button class="btn" type="button" style="height:48px;" ' + (idx === 0 ? 'disabled' : '') + ' onclick="cookStep(-1)">← Wstecz</button>' +
+            (idx < totalSteps - 1
+              ? '<button class="btn btn-primary" type="button" style="height:48px;" onclick="cookStep(1)">Dalej →</button>'
+              : '<button class="btn btn-primary" type="button" style="height:48px;" onclick="closeCookModal()">Zakończ gotowanie ✓</button>') +
+          '</div>';
       }
 
-      window.setTimer = function (sec) {
-        clearInterval(timerState.id);
-        timerState.running = false;
-        timerState.sec = sec;
-        var v = document.getElementById('timer-val');
-        var b = document.getElementById('timer-btn');
-        if (v) v.textContent = fmtSec(sec);
-        if (b) b.textContent = 'Start';
+      window.cookStep = function (delta) {
+        var r = findRecipe(cookState.recipeId);
+        cookState.stepIdx = Math.max(0, Math.min(r.steps.length - 1, cookState.stepIdx + delta));
+        renderCookSheet();
       };
-
-      window.toggleTimer = function () {
-        var b = document.getElementById('timer-btn');
-        if (timerState.running) {
-          clearInterval(timerState.id);
-          timerState.running = false;
-          if (b) b.textContent = 'Start';
-        } else {
-          timerState.running = true;
-          if (b) b.textContent = 'Pauza';
-          timerState.id = setInterval(function () {
-            if (timerState.sec > 0) {
-              timerState.sec--;
-              var v = document.getElementById('timer-val');
-              if (v) v.textContent = fmtSec(timerState.sec);
+      window.setCookTimer = function (sec) {
+        clearInterval(cookState.timerId); cookState.running = false; cookState.sec = sec;
+        var v = document.getElementById('c-timer'), b = document.getElementById('c-tbtn');
+        if (v) v.textContent = fmtSec(sec); if (b) b.textContent = 'Start';
+      };
+      window.toggleCookTimer = function () {
+        var b = document.getElementById('c-tbtn');
+        if (cookState.running) { clearInterval(cookState.timerId); cookState.running = false; if (b) b.textContent = 'Start'; }
+        else {
+          cookState.running = true; if (b) b.textContent = 'Pauza';
+          cookState.timerId = setInterval(function () {
+            if (cookState.sec > 0) {
+              cookState.sec--;
+              var v = document.getElementById('c-timer'); if (v) v.textContent = fmtSec(cookState.sec);
             } else {
-              clearInterval(timerState.id);
-              timerState.running = false;
-              if (b) b.textContent = 'Start';
-              toast('Czas minął!');
+              clearInterval(cookState.timerId); cookState.running = false; if (b) b.textContent = 'Start';
+              playBeep(); toast('Czas minął!');
             }
           }, 1000);
         }
       };
 
+      // ============================================================
+      // 9. QUICK ENTRY & ADD RECIPE MODALS
+      // ============================================================
       window.openQuickModal = function () { document.getElementById('quick-modal').classList.remove('hidden'); };
       window.closeQuickModal = function () { document.getElementById('quick-modal').classList.add('hidden'); };
       window.openAddRecipeModal = function () { document.getElementById('add-recipe-modal').classList.remove('hidden'); };
@@ -2045,80 +1634,49 @@
           c: Number(document.getElementById('q-c').value) || 0,
           f: Number(document.getElementById('q-f').value) || 0
         });
-        document.getElementById('q-name').value = '';
-        closeQuickModal();
-        safeSave();
-        render();
-        toast('Dodano przekąskę');
+        e.target.reset(); closeQuickModal(); saveState(); render(); toast('Dodano wpis ręczny');
       });
 
       document.getElementById('add-recipe-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var min = Number(document.getElementById('r-min').value) || 20;
-        var rawIngs = (document.getElementById('r-ings').value || '').trim();
-        var ings = rawIngs
-          ? rawIngs.split('\n').filter(Boolean).map(function (line) {
-              var parts = line.split('|');
-              return {
-                item: (parts[0] || 'Składnik').trim(),
-                amount: Number((parts[1] || '1').trim()) || 1,
-                unit: (parts[2] || 'porc.').trim()
-              };
-            })
-          : [{ item: 'Składniki wg przepisu', amount: 1, unit: 'porc.' }];
+        var rawI = (document.getElementById('r-ings').value || '').trim();
+        var ings = rawI ? rawI.split('\n').filter(Boolean).map(function (l) {
+          var p = l.split('|'); var item = (p[0] || 'Składnik').trim();
+          return ing(item, Number((p[1] || '1').trim()) || 1, (p[2] || 'porc.').trim());
+        }) : [ing('Składniki wg przepisu', 1, 'porc.')];
+        var rawS = (document.getElementById('r-steps').value || '').trim();
+        var steps = rawS ? rawS.split('\n').filter(Boolean) : ['Przygotuj według własnych parametrów.'];
 
-        var rawSteps = (document.getElementById('r-steps').value || '').trim();
-        var steps = rawSteps
-          ? rawSteps.split('\n').filter(Boolean).map(function (s) { return s.trim(); })
-          : ['Przygotuj zgodnie z własnymi parametrami.'];
-
-        var rec = {
-          id: 'c_' + Date.now(),
-          name: document.getElementById('r-name').value.trim(),
-          cat: document.getElementById('r-cat').value,
-          timeTag: min <= 20 ? 'A' : 'B',
-          min: min,
+        state.customRecipes = state.customRecipes || [];
+        state.customRecipes.unshift({
+          id: 'c_' + Date.now(), name: document.getElementById('r-name').value.trim(),
+          cat: document.getElementById('r-cat').value, timeTag: min <= 20 ? 'A' : 'B', min: min,
           gear: document.getElementById('r-gear').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+          tmTemp: '—', tmSpeed: '—',
           macros: {
             kcal: Number(document.getElementById('r-kcal').value) || 0,
             p: Number(document.getElementById('r-p').value) || 0,
             c: Number(document.getElementById('r-c').value) || 0,
             f: Number(document.getElementById('r-f').value) || 0
           },
-          ingredients: ings,
-          steps: steps
-        };
-
-        state.customRecipes = state.customRecipes || [];
-        state.customRecipes.unshift(rec);
-        e.target.reset();
-        closeAddRecipeModal();
-        safeSave();
-        render();
-        toast('Dodano przepis do bazy');
+          ingredients: ings, lanes: [], steps: steps
+        });
+        e.target.reset(); closeAddRecipeModal(); saveState(); render(); toast('Dodano przepis do bazy');
       });
 
       // ============================================================
-      // 8. SAFE START (TRY/CATCH FALLBACK)
+      // 10. SAFE INIT
       // ============================================================
       function init() {
-        try {
-          render();
-        } catch (err) {
-          var main = document.getElementById('app-main');
-          if (main) {
-            main.innerHTML = '<div class="error-box"><strong>Błąd uruchomienia ThermoCore OS:</strong><br/>' +
-              esc(err && err.message ? err.message : String(err)) +
-              '<br/><br/><button class="btn btn-dark mono" type="button" onclick="localStorage.removeItem(\'' + STORAGE_KEY + '\');location.reload();">Wyczyść dane i uruchom ponownie</button></div>';
-          }
+        try { render(); } catch (err) {
+          var m = document.getElementById('app-main');
+          if (m) m.innerHTML = '<div class="diag-error"><strong>Błąd uruchomienia:</strong> ' + esc(err.message) +
+            '<br/><br/><button class="btn btn-dark" onclick="localStorage.removeItem(\'' + STORAGE_KEY + '\');location.reload();">Wyczyść dane i odśwież</button></div>';
         }
       }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
     })();
   </script>
 </body>
